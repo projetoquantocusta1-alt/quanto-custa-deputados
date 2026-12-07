@@ -59,3 +59,18 @@ jobs:
               done
             fi
           done
+      - name: Conferir os números (auditoria automática)
+        if: always()
+        run: |
+          git config user.name  "robo-quanto-custa"
+          git config user.email "actions@users.noreply.github.com"
+          python auditoria.py || true
+          git add AUDITORIA.md auditoria.json
+          if ! git diff --cached --quiet; then
+            git commit -m "auditoria: relatório de $(date -u +%Y-%m-%d)"
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X ours origin main || true
+              if git push; then break; fi
+              echo "Envio recusado; nova tentativa em $((i*20)) s"; sleep $((i*20))
+            done
+          fi
