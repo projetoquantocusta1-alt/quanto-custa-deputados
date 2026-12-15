@@ -2238,5 +2238,64 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
   }
   function renderInicioSemDados() { $$(".pagina").forEach((s) => s.classList.toggle("ativa", s.dataset.pag === "inicio")); $("#segmentacoes").hidden = true;
     const TX = window.TEXTOS || {}; $("#i-titulo").textContent = TX.projeto?.titulo || ""; }
+
+  // ----------------------------------------------------- gerador de imagem (botão flutuante discreto)
+  async function abrirCartaoDeputado(id) {
+    const ano = E.resumo.ano;
+    const d = await cache(ano + "/" + id, () => getJSON(`dados/${ano}/dep/${id}.json`)).catch(() => null);
+    if (!d) return;
+    if (!E.PD) { try { E.PD = (await projPorDep()) || {}; } catch { E.PD = {}; } }
+    await abrirCard((fotos) => cardDeputado(d, ano, E.resumo, fotos), `${semAcento(d.nome).replace(/\W+/g, "-")}-${ano}`, [d.id]);
+  }
+  function gerador() {
+    if (document.getElementById("qc-ger-btn")) return;
+    const btn = document.createElement("button");
+    btn.id = "qc-ger-btn"; btn.type = "button"; btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false"); btn.title = "Gerar imagem para compartilhar";
+    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" stroke-width="2"/></svg><span>Gerar imagem</span>`;
+    const pnl = document.createElement("div");
+    pnl.id = "qc-ger-painel"; pnl.hidden = true; pnl.setAttribute("role", "dialog"); pnl.setAttribute("aria-label", "Gerar imagem para compartilhar");
+    pnl.innerHTML = `<div class="qg-cab"><strong>Gerar imagem</strong><button type="button" class="qg-x" aria-label="Fechar">×</button></div>
+      <p class="qg-ajuda">Escolha um deputado e monte uma imagem pronta para compartilhar (feed ou stories).</p>
+      <input type="search" class="qg-busca" placeholder="Nome do deputado" autocomplete="off" enterkeyhint="search">
+      <div class="qg-lista" role="listbox"></div>`;
+    document.body.appendChild(btn); document.body.appendChild(pnl);
+    const st = document.createElement("style");
+    st.textContent = `#qc-ger-btn{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid rgba(255,255,255,.14);border-radius:999px;cursor:pointer;background:#10243A;color:#fff;font:600 14px 'IBM Plex Sans',sans-serif;box-shadow:0 6px 20px rgba(16,36,58,.35);opacity:.92;transition:opacity .15s,transform .15s}
+      #qc-ger-btn:hover{opacity:1;transform:translateY(-1px)} #qc-ger-btn svg{color:#3FC491;flex:0 0 auto}
+      @media (max-width:560px){#qc-ger-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#qc-ger-btn{padding:13px}}
+      #qc-ger-painel{position:fixed;right:16px;bottom:70px;z-index:41;width:min(330px,92vw);background:#fff;border:1px solid #d7dde5;border-radius:14px;box-shadow:0 18px 50px rgba(16,36,58,.3);padding:14px;font:400 14px 'IBM Plex Sans',sans-serif;color:#252423}
+      #qc-ger-painel .qg-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+      #qc-ger-painel .qg-cab strong{font:700 16px Manrope,sans-serif;color:#10243A}
+      #qc-ger-painel .qg-x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#605e5c;padding:0 2px}
+      #qc-ger-painel .qg-ajuda{margin:0 0 10px;color:#605e5c;font-size:13px;line-height:1.45}
+      #qc-ger-painel .qg-busca{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #c8d3e0;border-radius:8px;font:inherit;margin-bottom:8px}
+      #qc-ger-painel .qg-lista{max-height:264px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+      #qc-ger-painel .qg-item{text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;color:#252423;display:flex;justify-content:space-between;align-items:center;gap:10px}
+      #qc-ger-painel .qg-item:hover{background:#eef3f8} #qc-ger-painel .qg-item small{color:#605e5c;white-space:nowrap;font-size:12px}
+      #qc-ger-painel .qg-vazio{color:#605e5c;padding:10px 2px;font-size:13px}`;
+    document.head.appendChild(st);
+    const elBusca = pnl.querySelector(".qg-busca"), elLista = pnl.querySelector(".qg-lista");
+    let aberto = false;
+    const fechar = () => { pnl.hidden = true; aberto = false; btn.setAttribute("aria-expanded", "false"); };
+    const lista = () => (E.resumo?.deputados || []).slice().sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
+    const render = () => {
+      const q = semAcento(elBusca.value.trim());
+      const ns = lista().filter((d) => !q || semAcento(d.nome).includes(q)).slice(0, 80);
+      elLista.innerHTML = ns.length
+        ? ns.map((d) => `<button type="button" class="qg-item" role="option" data-ger="${d.id}">${esc(d.nome)} <small>${esc(d.partido || "")}${d.uf ? "-" + esc(d.uf) : ""}</small></button>`).join("")
+        : `<p class="qg-vazio">Nenhum deputado encontrado.</p>`;
+    };
+    const abrirP = () => { if (!E.resumo) return; aberto = true; pnl.hidden = false; btn.setAttribute("aria-expanded", "true"); render(); setTimeout(() => elBusca.focus(), 30); };
+    btn.onclick = () => (aberto ? fechar() : abrirP());
+    pnl.querySelector(".qg-x").onclick = fechar;
+    elBusca.oninput = render;
+    elLista.onclick = (e) => { const b = e.target.closest("[data-ger]"); if (!b) return; fechar(); abrirCartaoDeputado(b.dataset.ger); };
+    document.addEventListener("click", (e) => { if (aberto && !pnl.contains(e.target) && !btn.contains(e.target)) fechar(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && aberto) fechar(); });
+    // esconde o botão quando uma ficha/cartão (diálogo) está aberto
+    const sync = () => { const open = !!document.querySelector("dialog[open]"); btn.style.display = open ? "none" : ""; if (open) fechar(); };
+    new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["open"] });
+  }
+  gerador();
   iniciar();
 })();
