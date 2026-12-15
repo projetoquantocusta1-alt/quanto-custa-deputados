@@ -67,7 +67,7 @@
     return (
       '<h3>💛 Apoie esta pesquisa</h3>' +
       '<p>' + introP + '</p>' +
-      '<p class="qc-sug">Qualquer valor já ajuda — e, para quem puder, sugerimos R$ 15,90.</p>' +
+      '<p class="qc-sug">Qualquer valor já ajuda.</p>' +
       '<div class="qc-grid">' +
         '<div class="qc-qr"><img src="' + QR + '" alt="QR Code Pix para doação" width="150" height="150" loading="lazy"></div>' +
         '<div class="qc-lado">' +
