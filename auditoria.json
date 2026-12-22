@@ -1,9 +1,2540 @@
 {
- "gerado_em": "2026-12-21",
- "ok": true,
- "n_vermelho": 0,
- "n_amarelo": 4,
- "vermelho": [],
+ "gerado_em": "2026-12-22",
+ "ok": false,
+ "n_vermelho": 506,
+ "n_amarelo": 3,
+ "vermelho": [
+  {
+   "ano": 2025,
+   "quem": "Zezinho Barbary",
+   "o_que": "notas (506,789.63) + sem-nota (89,928.00) ≠ cota (629,429.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Josenildo",
+   "o_que": "notas (574,473.51) + sem-nota (16,595.20) ≠ cota (623,393.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Diniz",
+   "o_que": "notas (496,103.82) + sem-nota (91,234.00) ≠ cota (621,105.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ruy Carneiro",
+   "o_que": "notas (577,959.06) + sem-nota (0.00) ≠ cota (591,697.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gabriel Mota",
+   "o_que": "notas (621,578.60) + sem-nota (0.00) ≠ cota (643,437.50)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Thiago Flores",
+   "o_que": "notas (562,443.94) + sem-nota (43,760.00) ≠ cota (623,020.76)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Romero Rodrigues",
+   "o_que": "notas (551,861.14) + sem-nota (0.00) ≠ cota (582,179.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Wellington Roberto",
+   "o_que": "notas (538,990.58) + sem-nota (8,289.26) ≠ cota (579,742.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernando Monteiro",
+   "o_que": "notas (473,171.25) + sem-nota (74,678.40) ≠ cota (583,117.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dayany do Capitão",
+   "o_que": "notas (373,804.75) + sem-nota (93,667.75) ≠ cota (575,070.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Albuquerque",
+   "o_que": "notas (607,323.43) + sem-nota (0.00) ≠ cota (622,945.76)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Clodoaldo Magalhães",
+   "o_que": "notas (515,914.24) + sem-nota (16,595.20) ≠ cota (576,329.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcos Aurélio Sampaio",
+   "o_que": "notas (522,770.37) + sem-nota (41,928.00) ≠ cota (570,805.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pompeo de Mattos",
+   "o_que": "notas (591,318.51) + sem-nota (0.00) ≠ cota (620,510.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Denise Pessôa",
+   "o_que": "notas (553,977.35) + sem-nota (0.00) ≠ cota (586,666.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniel Almeida",
+   "o_que": "notas (542,599.33) + sem-nota (0.00) ≠ cota (570,994.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Meire Serafim",
+   "o_que": "notas (592,867.64) + sem-nota (0.00) ≠ cota (609,570.84)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Eduardo Velloso",
+   "o_que": "notas (608,822.06) + sem-nota (0.00) ≠ cota (634,256.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernanda Pessoa",
+   "o_que": "notas (502,528.87) + sem-nota (27,490.88) ≠ cota (577,779.97)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Ulysses",
+   "o_que": "notas (592,837.40) + sem-nota (0.00) ≠ cota (614,410.09)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Silvia Cristina",
+   "o_que": "notas (586,344.18) + sem-nota (0.00) ≠ cota (612,518.15)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Cabo Gilberto Silva",
+   "o_que": "notas (542,660.44) + sem-nota (-2,960.02) ≠ cota (602,769.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Socorro Neri",
+   "o_que": "notas (472,206.76) + sem-nota (98,308.02) ≠ cota (589,886.21)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Capitão Alden",
+   "o_que": "notas (454,434.54) + sem-nota (36,876.05) ≠ cota (547,941.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Icaro de Valmir",
+   "o_que": "notas (443,489.38) + sem-nota (40,594.02) ≠ cota (553,731.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Silas Câmara",
+   "o_que": "notas (490,228.84) + sem-nota (3,042.34) ≠ cota (596,632.67)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ronaldo Nogueira",
+   "o_que": "notas (548,159.15) + sem-nota (0.00) ≠ cota (574,876.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Joseildo Ramos",
+   "o_que": "notas (544,420.04) + sem-nota (0.00) ≠ cota (557,996.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Couto",
+   "o_que": "notas (513,018.14) + sem-nota (0.00) ≠ cota (591,515.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vinicius Gurgel",
+   "o_que": "notas (557,615.06) + sem-nota (0.00) ≠ cota (596,638.69)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Allan Garcês",
+   "o_que": "notas (444,559.17) + sem-nota (94,214.60) ≠ cota (566,774.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Merlong Solano",
+   "o_que": "notas (564,908.92) + sem-nota (0.00) ≠ cota (593,625.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Wilson Santiago",
+   "o_que": "notas (571,980.92) + sem-nota (0.00) ≠ cota (592,664.87)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Márcio Biolchi",
+   "o_que": "notas (447,187.33) + sem-nota (53,634.00) ≠ cota (557,203.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lucas Ramos",
+   "o_que": "notas (499,149.09) + sem-nota (0.00) ≠ cota (591,075.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Duda Ramos",
+   "o_que": "notas (496,937.89) + sem-nota (57,785.03) ≠ cota (626,731.10)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mauricio Marcon",
+   "o_que": "notas (394,270.78) + sem-nota (91,299.88) ≠ cota (546,768.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Francisco",
+   "o_que": "notas (561,344.58) + sem-nota (847.97) ≠ cota (586,077.68)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ossesio Silva",
+   "o_que": "notas (436,673.00) + sem-nota (69,905.24) ≠ cota (553,332.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ismael",
+   "o_que": "notas (460,274.73) + sem-nota (61,600.66) ≠ cota (557,518.65)"
+  },
+  {
+   "ano": 2025,
+   "quem": "João Maia",
+   "o_que": "notas (578,399.79) + sem-nota (0.00) ≠ cota (609,867.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Duarte Jr.",
+   "o_que": "notas (456,596.47) + sem-nota (21,928.00) ≠ cota (550,266.97)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Guimarães",
+   "o_que": "notas (497,341.81) + sem-nota (0.00) ≠ cota (594,733.58)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Cristiane Lopes",
+   "o_que": "notas (602,717.30) + sem-nota (0.00) ≠ cota (618,267.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Adail Filho",
+   "o_que": "notas (564,912.76) + sem-nota (0.00) ≠ cota (583,370.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Natália Bonavides",
+   "o_que": "notas (573,830.35) + sem-nota (0.00) ≠ cota (595,058.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Heitor Schuch",
+   "o_que": "notas (590,729.20) + sem-nota (0.00) ≠ cota (609,917.04)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luizianne Lins",
+   "o_que": "notas (499,918.57) + sem-nota (0.00) ≠ cota (576,646.09)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Jaziel",
+   "o_que": "notas (549,211.85) + sem-nota (1,672.83) ≠ cota (585,975.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "André Figueiredo",
+   "o_que": "notas (518,773.09) + sem-nota (2,435.82) ≠ cota (582,248.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Guilherme Uchoa",
+   "o_que": "notas (505,608.95) + sem-nota (874.08) ≠ cota (576,802.27)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Franciane Bayer",
+   "o_que": "notas (558,795.95) + sem-nota (1,056.15) ≠ cota (577,150.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Carlos Hauly",
+   "o_que": "notas (470,465.12) + sem-nota (33,468.28) ≠ cota (536,245.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Éder Mauro",
+   "o_que": "notas (556,721.72) + sem-nota (0.00) ≠ cota (573,060.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Beto Pereira",
+   "o_que": "notas (535,792.40) + sem-nota (0.00) ≠ cota (578,054.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Túlio Gadêlha",
+   "o_que": "notas (510,122.34) + sem-nota (10,728.00) ≠ cota (552,956.32)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Amaro Neto",
+   "o_que": "notas (504,047.16) + sem-nota (4,117.76) ≠ cota (533,494.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Folletto",
+   "o_que": "notas (540,891.83) + sem-nota (0.00) ≠ cota (574,496.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bohn Gass",
+   "o_que": "notas (550,856.45) + sem-nota (621.98) ≠ cota (570,918.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Haroldo Cathedral",
+   "o_que": "notas (540,580.52) + sem-nota (0.00) ≠ cota (567,108.86)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sidney Leite",
+   "o_que": "notas (547,258.34) + sem-nota (11,553.74) ≠ cota (601,259.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lafayette de Andrada",
+   "o_que": "notas (411,206.73) + sem-nota (85,386.98) ≠ cota (523,494.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Reinhold Stephanes",
+   "o_que": "notas (526,857.54) + sem-nota (0.00) ≠ cota (539,792.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Defensor Stélio Dener",
+   "o_que": "notas (597,495.50) + sem-nota (0.00) ≠ cota (613,217.04)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Waldemar Oliveira",
+   "o_que": "notas (560,055.07) + sem-nota (0.00) ≠ cota (591,801.07)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Airton Félix Cirilo",
+   "o_que": "notas (433,047.23) + sem-nota (97,128.00) ≠ cota (565,742.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Reimont",
+   "o_que": "notas (495,169.87) + sem-nota (0.00) ≠ cota (521,393.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Junior Lourenço",
+   "o_que": "notas (482,629.97) + sem-nota (2,580.60) ≠ cota (576,772.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Diego Coronel",
+   "o_que": "notas (475,152.85) + sem-nota (1,945.10) ≠ cota (524,644.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marreca Filho",
+   "o_que": "notas (545,005.24) + sem-nota (2,114.21) ≠ cota (583,680.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcos Pereira",
+   "o_que": "notas (494,376.47) + sem-nota (0.00) ≠ cota (520,815.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Acácio Favacho",
+   "o_que": "notas (486,603.48) + sem-nota (32.87) ≠ cota (569,451.02)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Afonso Hamm",
+   "o_que": "notas (534,695.24) + sem-nota (0.00) ≠ cota (573,624.99)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rubens Pereira Júnior",
+   "o_que": "notas (506,687.26) + sem-nota (79.23) ≠ cota (566,567.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tiririca",
+   "o_que": "notas (376,091.86) + sem-nota (26,498.00) ≠ cota (509,165.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Maurício Carvalho",
+   "o_que": "notas (524,104.06) + sem-nota (0.00) ≠ cota (618,816.69)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jadyel Alencar",
+   "o_que": "notas (513,850.52) + sem-nota (0.00) ≠ cota (566,202.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Paulo Bilynskyj",
+   "o_que": "notas (445,934.86) + sem-nota (27,181.08) ≠ cota (529,143.14)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Thiago de Joaldo",
+   "o_que": "notas (513,888.38) + sem-nota (34,132.46) ≠ cota (574,728.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Renilce Nicodemos",
+   "o_que": "notas (456,440.36) + sem-nota (141.77) ≠ cota (565,104.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Raimundo Santos",
+   "o_que": "notas (481,121.09) + sem-nota (1,432.17) ≠ cota (563,873.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Arnaldo Jardim",
+   "o_que": "notas (450,088.32) + sem-nota (40,138.34) ≠ cota (520,750.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Átila Lira",
+   "o_que": "notas (474,202.28) + sem-nota (4,173.37) ≠ cota (567,666.92)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Giovani Cherini",
+   "o_que": "notas (552,099.05) + sem-nota (0.00) ≠ cota (562,669.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mersinho Lucena",
+   "o_que": "notas (462,374.53) + sem-nota (16,776.03) ≠ cota (569,645.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Júlio Cesar",
+   "o_que": "notas (493,257.73) + sem-nota (3,613.80) ≠ cota (560,416.41)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Capitão Augusto",
+   "o_que": "notas (503,897.03) + sem-nota (43,928.00) ≠ cota (553,972.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "General Pazuello",
+   "o_que": "notas (433,174.35) + sem-nota (25,593.60) ≠ cota (521,644.57)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Evair Vieira de Melo",
+   "o_que": "notas (477,778.21) + sem-nota (11,548.00) ≠ cota (514,324.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Chico Alencar",
+   "o_que": "notas (493,681.82) + sem-nota (0.00) ≠ cota (504,842.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alceu Moreira",
+   "o_que": "notas (515,229.30) + sem-nota (0.00) ≠ cota (557,268.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Yandra Moura",
+   "o_que": "notas (549,452.94) + sem-nota (2,216.92) ≠ cota (567,656.08)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Flávio Nogueira",
+   "o_que": "notas (565,898.70) + sem-nota (0.00) ≠ cota (576,369.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Olival Marques",
+   "o_que": "notas (525,034.07) + sem-nota (0.00) ≠ cota (564,948.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Trovão",
+   "o_que": "notas (545,178.38) + sem-nota (0.00) ≠ cota (556,129.95)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luciano Amaral",
+   "o_que": "notas (552,694.45) + sem-nota (0.00) ≠ cota (556,876.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Murilo Galdino",
+   "o_que": "notas (543,772.85) + sem-nota (0.00) ≠ cota (561,972.86)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Diego Andrade",
+   "o_que": "notas (442,813.07) + sem-nota (1,008.70) ≠ cota (514,279.73)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Capitão Alberto Neto",
+   "o_que": "notas (410,154.58) + sem-nota (0.00) ≠ cota (577,454.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vander Loubet",
+   "o_que": "notas (518,939.28) + sem-nota (0.00) ≠ cota (555,190.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Josimar Maranhãozinho",
+   "o_que": "notas (536,498.47) + sem-nota (0.00) ≠ cota (559,836.15)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dilvanda Faro",
+   "o_que": "notas (507,382.63) + sem-nota (4,030.71) ≠ cota (573,343.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Felipe Becari",
+   "o_que": "notas (460,873.74) + sem-nota (38,434.00) ≠ cota (524,415.50)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tadeu Veneri",
+   "o_que": "notas (521,070.99) + sem-nota (0.00) ≠ cota (548,000.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Geraldo Resende",
+   "o_que": "notas (562,066.17) + sem-nota (0.00) ≠ cota (576,636.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Covatti Filho",
+   "o_que": "notas (548,149.87) + sem-nota (0.00) ≠ cota (567,948.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fabio Schiochet",
+   "o_que": "notas (489,831.81) + sem-nota (636.14) ≠ cota (544,062.66)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Airton Faleiro",
+   "o_que": "notas (472,216.82) + sem-nota (0.00) ≠ cota (561,746.28)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Átila Lins",
+   "o_que": "notas (525,787.87) + sem-nota (0.00) ≠ cota (543,601.37)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dagoberto Nogueira",
+   "o_que": "notas (541,796.46) + sem-nota (0.00) ≠ cota (560,065.37)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Patrus Ananias",
+   "o_que": "notas (482,131.08) + sem-nota (28,110.74) ≠ cota (519,163.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Emidinho Madeira",
+   "o_que": "notas (468,953.24) + sem-nota (10,482.00) ≠ cota (492,363.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Augusto Coutinho",
+   "o_que": "notas (525,656.04) + sem-nota (0.00) ≠ cota (571,018.65)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Eurico",
+   "o_que": "notas (518,663.31) + sem-nota (-144.69) ≠ cota (566,448.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Benes Leocádio",
+   "o_que": "notas (562,102.99) + sem-nota (0.00) ≠ cota (584,904.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mendonça Filho",
+   "o_que": "notas (491,042.23) + sem-nota (58.89) ≠ cota (550,015.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marx Beltrão",
+   "o_que": "notas (517,115.14) + sem-nota (0.00) ≠ cota (539,940.13)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Uczai",
+   "o_que": "notas (495,995.10) + sem-nota (1,468.91) ≠ cota (548,280.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Otoni de Paula",
+   "o_que": "notas (435,733.65) + sem-nota (47,528.00) ≠ cota (522,652.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Meira",
+   "o_que": "notas (511,129.16) + sem-nota (0.00) ≠ cota (566,490.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alex Santana",
+   "o_que": "notas (346,507.01) + sem-nota (90,833.71) ≠ cota (504,039.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gabriel Nunes",
+   "o_que": "notas (538,175.98) + sem-nota (0.00) ≠ cota (547,458.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "General Girão",
+   "o_que": "notas (583,965.76) + sem-nota (-950.00) ≠ cota (608,374.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gustinho Ribeiro",
+   "o_que": "notas (505,102.94) + sem-nota (255.12) ≠ cota (551,197.32)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Florentino Neto",
+   "o_que": "notas (493,809.38) + sem-nota (158.87) ≠ cota (544,673.62)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Padovani",
+   "o_que": "notas (403,032.20) + sem-nota (37,783.30) ≠ cota (528,139.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Felipe Carreras",
+   "o_que": "notas (473,251.27) + sem-nota (0.00) ≠ cota (565,373.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Filipe Martins",
+   "o_que": "notas (518,494.37) + sem-nota (0.00) ≠ cota (535,012.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dal Barreto",
+   "o_que": "notas (503,880.65) + sem-nota (0.00) ≠ cota (536,657.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Eduardo da Fonte",
+   "o_que": "notas (540,594.32) + sem-nota (957.40) ≠ cota (585,186.29)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sanderson",
+   "o_que": "notas (522,155.39) + sem-nota (0.00) ≠ cota (567,505.09)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Detinha",
+   "o_que": "notas (525,302.09) + sem-nota (0.00) ≠ cota (551,946.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "André Ferreira",
+   "o_que": "notas (551,804.41) + sem-nota (0.00) ≠ cota (584,169.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Antonio Brito",
+   "o_que": "notas (467,477.27) + sem-nota (0.00) ≠ cota (538,350.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Márcio Honaiser",
+   "o_que": "notas (531,938.67) + sem-nota (-3,500.00) ≠ cota (546,442.82)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bandeira de Mello",
+   "o_que": "notas (423,778.61) + sem-nota (5,434.00) ≠ cota (492,982.62)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Antonio Andrade",
+   "o_que": "notas (539,438.53) + sem-nota (0.00) ≠ cota (543,698.37)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mauro Benevides Filho",
+   "o_que": "notas (461,767.67) + sem-nota (85,134.10) ≠ cota (602,281.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegada Katarina",
+   "o_que": "notas (516,025.16) + sem-nota (0.00) ≠ cota (561,412.94)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Robério Monteiro",
+   "o_que": "notas (471,543.24) + sem-nota (4,164.56) ≠ cota (564,353.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Hugo Motta",
+   "o_que": "notas (554,340.62) + sem-nota (0.00) ≠ cota (574,588.50)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nilto Tatto",
+   "o_que": "notas (445,108.66) + sem-nota (62,360.87) ≠ cota (523,608.16)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Antônia Lúcia",
+   "o_que": "notas (562,677.29) + sem-nota (0.00) ≠ cota (612,630.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Arthur Oliveira Maia",
+   "o_que": "notas (504,371.30) + sem-nota (0.00) ≠ cota (540,265.52)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Westphalen",
+   "o_que": "notas (538,193.16) + sem-nota (0.00) ≠ cota (579,517.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fausto Santos Jr.",
+   "o_que": "notas (463,801.44) + sem-nota (3,020.04) ≠ cota (573,304.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Osmar Terra",
+   "o_que": "notas (542,094.55) + sem-nota (0.00) ≠ cota (565,566.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nicoletti",
+   "o_que": "notas (529,226.89) + sem-nota (89,928.00) ≠ cota (632,644.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tião Medeiros",
+   "o_que": "notas (496,780.39) + sem-nota (3,059.90) ≠ cota (546,436.29)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carla Dickson",
+   "o_que": "notas (527,452.49) + sem-nota (42,834.00) ≠ cota (595,895.69)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Keniston Braga",
+   "o_que": "notas (536,829.56) + sem-nota (0.00) ≠ cota (562,245.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Domingos Neto",
+   "o_que": "notas (513,949.69) + sem-nota (3,010.35) ≠ cota (574,435.14)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Ayres",
+   "o_que": "notas (471,943.26) + sem-nota (4,548.94) ≠ cota (533,934.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jorge Solla",
+   "o_que": "notas (465,737.11) + sem-nota (15,528.00) ≠ cota (538,934.40)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Matheus Laiola",
+   "o_que": "notas (468,828.68) + sem-nota (7,832.00) ≠ cota (490,871.19)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Valmir Assunção",
+   "o_que": "notas (469,971.24) + sem-nota (744.24) ≠ cota (536,539.25)"
+  },
+  {
+   "ano": 2025,
+   "quem": "João Leão",
+   "o_que": "notas (504,224.39) + sem-nota (0.00) ≠ cota (537,246.73)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Amanda Gentil",
+   "o_que": "notas (486,998.55) + sem-nota (5,069.51) ≠ cota (551,955.06)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Toninho Wandscheer",
+   "o_que": "notas (505,048.20) + sem-nota (0.00) ≠ cota (539,410.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Adolfo Viana",
+   "o_que": "notas (454,545.15) + sem-nota (0.00) ≠ cota (523,659.90)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Leonardo Monteiro",
+   "o_que": "notas (491,244.92) + sem-nota (0.00) ≠ cota (526,733.05)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernando Rodolfo",
+   "o_que": "notas (468,108.74) + sem-nota (46.21) ≠ cota (557,532.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Waldenor Pereira",
+   "o_que": "notas (488,326.61) + sem-nota (0.00) ≠ cota (534,477.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Fernando Faria",
+   "o_que": "notas (411,459.01) + sem-nota (4,027.56) ≠ cota (472,264.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lídice da Mata",
+   "o_que": "notas (517,252.03) + sem-nota (0.00) ≠ cota (561,582.94)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carlos Zarattini",
+   "o_que": "notas (517,717.63) + sem-nota (1,961.13) ≠ cota (545,897.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Clarissa Tércio",
+   "o_que": "notas (518,589.72) + sem-nota (0.00) ≠ cota (535,644.97)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Neto Carletto",
+   "o_que": "notas (511,391.07) + sem-nota (99.87) ≠ cota (546,517.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernando Mineiro",
+   "o_que": "notas (500,591.20) + sem-nota (41,068.05) ≠ cota (591,279.15)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rui Falcão",
+   "o_que": "notas (409,307.15) + sem-nota (40,453.98) ≠ cota (497,854.25)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Juliana Cardoso",
+   "o_que": "notas (494,155.97) + sem-nota (0.00) ≠ cota (528,901.13)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aguinaldo Ribeiro",
+   "o_que": "notas (481,327.95) + sem-nota (0.00) ≠ cota (533,589.23)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Padre João",
+   "o_que": "notas (469,488.54) + sem-nota (0.00) ≠ cota (493,002.66)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Luiz Ovando",
+   "o_que": "notas (479,361.50) + sem-nota (50,766.95) ≠ cota (554,891.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Leo Prates",
+   "o_que": "notas (480,646.19) + sem-nota (0.00) ≠ cota (552,196.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Camila Jara",
+   "o_que": "notas (507,610.42) + sem-nota (0.00) ≠ cota (554,167.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Fernanda",
+   "o_que": "notas (442,329.16) + sem-nota (246.36) ≠ cota (542,989.14)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dorinaldo Malafaia",
+   "o_que": "notas (500,760.57) + sem-nota (0.00) ≠ cota (592,712.24)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Iza Arruda",
+   "o_que": "notas (457,742.30) + sem-nota (0.00) ≠ cota (567,254.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Vitor",
+   "o_que": "notas (495,027.11) + sem-nota (0.00) ≠ cota (505,355.81)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Filipe Barros",
+   "o_que": "notas (425,964.98) + sem-nota (1,485.34) ≠ cota (543,922.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mário Negromonte Jr.",
+   "o_que": "notas (503,931.56) + sem-nota (0.00) ≠ cota (521,618.29)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tarcísio Motta",
+   "o_que": "notas (441,384.85) + sem-nota (0.00) ≠ cota (525,457.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alice Portugal",
+   "o_que": "notas (463,401.99) + sem-nota (1,058.59) ≠ cota (522,461.02)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nelson Barbudo",
+   "o_que": "notas (517,481.06) + sem-nota (1,393.42) ≠ cota (539,955.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gervásio Maia",
+   "o_que": "notas (505,358.89) + sem-nota (0.00) ≠ cota (543,232.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Miguel Ângelo",
+   "o_que": "notas (416,768.36) + sem-nota (43,903.70) ≠ cota (502,889.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bacelar",
+   "o_que": "notas (538,886.02) + sem-nota (0.00) ≠ cota (546,223.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jefferson Campos",
+   "o_que": "notas (485,241.33) + sem-nota (0.00) ≠ cota (513,757.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Márcio Jerry",
+   "o_que": "notas (526,352.92) + sem-nota (253.75) ≠ cota (586,724.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Litro",
+   "o_que": "notas (519,432.45) + sem-nota (0.00) ≠ cota (547,007.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Eriberto Medeiros",
+   "o_que": "notas (520,083.26) + sem-nota (65.74) ≠ cota (568,217.02)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ivoneide Caetano",
+   "o_que": "notas (474,490.44) + sem-nota (7,090.85) ≠ cota (531,027.16)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Cleber Verde",
+   "o_que": "notas (559,908.82) + sem-nota (0.00) ≠ cota (597,357.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Max Lemos",
+   "o_que": "notas (495,377.28) + sem-nota (0.00) ≠ cota (519,825.05)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Cezinha de Madureira",
+   "o_que": "notas (470,583.76) + sem-nota (0.00) ≠ cota (513,356.10)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fábio Macedo",
+   "o_que": "notas (463,130.74) + sem-nota (0.00) ≠ cota (513,947.65)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodrigo Estacho",
+   "o_que": "notas (483,698.57) + sem-nota (0.00) ≠ cota (526,873.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dimas Gadelha",
+   "o_que": "notas (370,171.32) + sem-nota (31,928.00) ≠ cota (492,919.64)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Roberta Roma",
+   "o_que": "notas (529,165.65) + sem-nota (0.00) ≠ cota (541,587.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fausto Pinato",
+   "o_que": "notas (500,351.51) + sem-nota (0.00) ≠ cota (522,819.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Maria do Rosário",
+   "o_que": "notas (534,274.69) + sem-nota (537.57) ≠ cota (562,536.13)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sergio Souza",
+   "o_que": "notas (494,644.60) + sem-nota (31,401.42) ≠ cota (543,515.06)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Helder Salomão",
+   "o_que": "notas (410,183.19) + sem-nota (66,607.05) ≠ cota (500,311.73)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sargento Portugal",
+   "o_que": "notas (486,764.54) + sem-nota (0.00) ≠ cota (521,049.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Azi",
+   "o_que": "notas (517,101.02) + sem-nota (0.00) ≠ cota (551,693.40)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodrigo da Zaeli",
+   "o_que": "notas (547,852.28) + sem-nota (0.00) ≠ cota (557,441.81)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Lucas Fernandes",
+   "o_que": "notas (528,886.50) + sem-nota (0.00) ≠ cota (593,542.80)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Roberto Duarte",
+   "o_que": "notas (588,081.16) + sem-nota (0.00) ≠ cota (629,313.62)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gilberto Nascimento",
+   "o_que": "notas (510,845.71) + sem-nota (0.00) ≠ cota (543,407.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dani Cunha",
+   "o_que": "notas (492,101.33) + sem-nota (0.00) ≠ cota (509,278.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rafael Brito",
+   "o_que": "notas (479,301.72) + sem-nota (0.00) ≠ cota (565,389.06)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pr. Marco Feliciano",
+   "o_que": "notas (470,699.62) + sem-nota (0.00) ≠ cota (508,248.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Henrique Vieira",
+   "o_que": "notas (480,857.75) + sem-nota (0.00) ≠ cota (507,120.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Geovania de Sá",
+   "o_que": "notas (481,842.46) + sem-nota (39,528.00) ≠ cota (544,310.41)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vicentinho",
+   "o_que": "notas (443,957.79) + sem-nota (32.87) ≠ cota (491,896.75)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carlos Jordy",
+   "o_que": "notas (498,480.65) + sem-nota (0.00) ≠ cota (524,534.61)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Giacobo",
+   "o_que": "notas (473,633.03) + sem-nota (269.15) ≠ cota (531,875.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Henderson Pinto",
+   "o_que": "notas (518,837.98) + sem-nota (2,400.77) ≠ cota (569,351.67)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aluisio Mendes",
+   "o_que": "notas (497,660.35) + sem-nota (0.00) ≠ cota (539,993.50)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Moses Rodrigues",
+   "o_que": "notas (567,692.70) + sem-nota (0.00) ≠ cota (588,669.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jilmar Tatto",
+   "o_que": "notas (487,411.43) + sem-nota (0.00) ≠ cota (516,968.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Júnior Mano",
+   "o_que": "notas (452,863.65) + sem-nota (727.30) ≠ cota (554,842.80)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Julio Lopes",
+   "o_que": "notas (455,779.90) + sem-nota (1,791.08) ≠ cota (508,433.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Renata Abreu",
+   "o_que": "notas (516,802.65) + sem-nota (0.00) ≠ cota (546,191.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rogéria Santos",
+   "o_que": "notas (505,860.49) + sem-nota (1,528.44) ≠ cota (547,430.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Talíria Petrone",
+   "o_que": "notas (370,759.42) + sem-nota (32.87) ≠ cota (507,347.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Damião Feliciano",
+   "o_que": "notas (498,999.15) + sem-nota (2,844.87) ≠ cota (568,965.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sargento Gonçalves",
+   "o_que": "notas (494,467.09) + sem-nota (907.96) ≠ cota (562,705.59)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rogério Correia",
+   "o_que": "notas (481,062.14) + sem-nota (0.00) ≠ cota (513,485.15)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniel Freitas",
+   "o_que": "notas (479,421.33) + sem-nota (0.00) ≠ cota (564,059.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Márcio Marinho",
+   "o_que": "notas (484,878.61) + sem-nota (2,328.49) ≠ cota (535,377.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Lima",
+   "o_que": "notas (473,058.40) + sem-nota (0.00) ≠ cota (513,282.45)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Raimundo Costa",
+   "o_que": "notas (506,927.77) + sem-nota (0.00) ≠ cota (519,902.97)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Josias Gomes",
+   "o_que": "notas (472,058.33) + sem-nota (0.00) ≠ cota (530,023.56)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Misael Varella",
+   "o_que": "notas (497,245.36) + sem-nota (2,549.16) ≠ cota (510,690.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alexandre Guimarães",
+   "o_que": "notas (532,041.63) + sem-nota (0.00) ≠ cota (539,712.65)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alexandre Lindenmeyer",
+   "o_que": "notas (475,626.33) + sem-nota (0.00) ≠ cota (536,684.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Frederico",
+   "o_que": "notas (505,358.29) + sem-nota (0.00) ≠ cota (517,148.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Nishimori",
+   "o_que": "notas (515,979.70) + sem-nota (0.00) ≠ cota (549,107.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulinho da Força",
+   "o_que": "notas (424,028.55) + sem-nota (0.00) ≠ cota (521,392.84)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alfredo Gaspar",
+   "o_que": "notas (460,189.41) + sem-nota (2,334.37) ≠ cota (507,682.23)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jandira Feghali",
+   "o_que": "notas (462,591.56) + sem-nota (0.00) ≠ cota (493,951.95)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Guedes",
+   "o_que": "notas (448,931.71) + sem-nota (0.00) ≠ cota (495,759.66)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Erika Hilton",
+   "o_que": "notas (331,563.35) + sem-nota (61,745.42) ≠ cota (506,616.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dra. Alessandra Haber",
+   "o_que": "notas (421,551.07) + sem-nota (0.00) ≠ cota (557,848.59)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mauricio do Vôlei",
+   "o_que": "notas (494,431.09) + sem-nota (0.00) ≠ cota (500,345.10)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dilceu Sperafico",
+   "o_que": "notas (512,336.16) + sem-nota (0.00) ≠ cota (534,886.96)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcelo Crivella",
+   "o_que": "notas (487,176.91) + sem-nota (0.00) ≠ cota (497,650.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Juarez Costa",
+   "o_que": "notas (501,824.58) + sem-nota (0.00) ≠ cota (521,979.10)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ely Santos",
+   "o_que": "notas (492,780.41) + sem-nota (541.72) ≠ cota (510,051.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luciano Vieira",
+   "o_que": "notas (332,058.82) + sem-nota (85,209.36) ≠ cota (495,329.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bebeto",
+   "o_que": "notas (517,812.00) + sem-nota (0.00) ≠ cota (528,282.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daiana Santos",
+   "o_que": "notas (540,880.23) + sem-nota (0.00) ≠ cota (558,577.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Messias Donato",
+   "o_que": "notas (494,177.76) + sem-nota (0.00) ≠ cota (517,535.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Leur Lomanto Júnior",
+   "o_que": "notas (501,281.45) + sem-nota (1,028.72) ≠ cota (538,122.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luciano Ducci",
+   "o_que": "notas (477,488.05) + sem-nota (2,868.99) ≠ cota (537,845.32)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Stefano Aguiar",
+   "o_que": "notas (481,169.91) + sem-nota (0.00) ≠ cota (489,352.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gilberto Abramo",
+   "o_que": "notas (468,743.36) + sem-nota (3,102.02) ≠ cota (495,139.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Paulo",
+   "o_que": "notas (395,835.77) + sem-nota (28,174.15) ≠ cota (505,101.00)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Samuel Viana",
+   "o_que": "notas (465,986.98) + sem-nota (0.00) ≠ cota (498,451.58)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcos Tavares",
+   "o_que": "notas (419,363.88) + sem-nota (0.00) ≠ cota (515,582.80)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Neto",
+   "o_que": "notas (462,629.52) + sem-nota (129.72) ≠ cota (543,817.05)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Afonso Motta",
+   "o_que": "notas (544,117.22) + sem-nota (-1,434.13) ≠ cota (569,977.28)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Orlando Silva",
+   "o_que": "notas (438,143.71) + sem-nota (0.00) ≠ cota (500,948.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "João Carlos Bacelar",
+   "o_que": "notas (361,837.25) + sem-nota (92.82) ≠ cota (487,832.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcos Soares",
+   "o_que": "notas (435,027.50) + sem-nota (0.00) ≠ cota (478,396.63)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sóstenes Cavalcante",
+   "o_que": "notas (459,296.37) + sem-nota (0.00) ≠ cota (513,074.05)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Danilo Forte",
+   "o_que": "notas (483,541.75) + sem-nota (0.00) ≠ cota (549,198.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alfredinho",
+   "o_que": "notas (425,749.86) + sem-nota (41,036.74) ≠ cota (505,749.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Juninho do Pneu",
+   "o_que": "notas (466,620.41) + sem-nota (0.00) ≠ cota (484,874.71)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luis Carlos Gomes",
+   "o_que": "notas (475,604.01) + sem-nota (0.00) ≠ cota (490,598.87)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Greyce Elias",
+   "o_que": "notas (466,507.92) + sem-nota (0.00) ≠ cota (508,720.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Benedita da Silva",
+   "o_que": "notas (425,039.26) + sem-nota (2,323.58) ≠ cota (496,212.68)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lucio Mosquini",
+   "o_que": "notas (573,021.57) + sem-nota (0.00) ≠ cota (590,672.02)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Fernando Máximo",
+   "o_que": "notas (565,470.71) + sem-nota (0.00) ≠ cota (595,494.25)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luisa Canziani",
+   "o_que": "notas (478,100.10) + sem-nota (0.00) ≠ cota (531,867.21)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Adriano",
+   "o_que": "notas (584,815.98) + sem-nota (0.00) ≠ cota (600,148.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Geraldo Mendes",
+   "o_que": "notas (488,122.89) + sem-nota (0.00) ≠ cota (536,567.41)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vitor Lippi",
+   "o_que": "notas (508,869.60) + sem-nota (0.00) ≠ cota (521,105.74)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gutemberg Reis",
+   "o_que": "notas (412,790.10) + sem-nota (757.87) ≠ cota (489,891.19)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lincoln Portela",
+   "o_que": "notas (493,595.33) + sem-nota (0.00) ≠ cota (499,755.75)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Freire Costa",
+   "o_que": "notas (419,586.98) + sem-nota (0.00) ≠ cota (480,512.59)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Eros Biondini",
+   "o_que": "notas (421,252.92) + sem-nota (25,034.00) ≠ cota (499,853.56)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Bruno Lima",
+   "o_que": "notas (505,587.92) + sem-nota (0.00) ≠ cota (517,811.19)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tabata Amaral",
+   "o_que": "notas (504,994.08) + sem-nota (0.00) ≠ cota (531,518.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Odair Cunha",
+   "o_que": "notas (461,502.67) + sem-nota (167.64) ≠ cota (480,902.69)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Fabio Costa",
+   "o_que": "notas (475,365.86) + sem-nota (0.00) ≠ cota (482,817.95)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcon",
+   "o_que": "notas (474,214.45) + sem-nota (0.00) ≠ cota (499,125.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Felipe Francischini",
+   "o_que": "notas (480,668.01) + sem-nota (0.00) ≠ cota (512,499.16)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniel Barbosa",
+   "o_que": "notas (482,098.74) + sem-nota (5,201.49) ≠ cota (546,532.08)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vermelho",
+   "o_que": "notas (520,832.79) + sem-nota (0.00) ≠ cota (527,728.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Kiko Celeguim",
+   "o_que": "notas (493,393.00) + sem-nota (0.00) ≠ cota (525,253.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Chrisóstomo",
+   "o_que": "notas (567,656.26) + sem-nota (32.87) ≠ cota (593,799.66)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Andreia Siqueira",
+   "o_que": "notas (567,872.16) + sem-nota (0.00) ≠ cota (574,062.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Hercílio Coelho Diniz",
+   "o_que": "notas (497,122.83) + sem-nota (0.00) ≠ cota (498,656.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Laura Carneiro",
+   "o_que": "notas (467,642.29) + sem-nota (0.00) ≠ cota (470,093.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Gil",
+   "o_que": "notas (414,622.82) + sem-nota (0.00) ≠ cota (487,324.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Roberto Monteiro Pai",
+   "o_que": "notas (411,242.80) + sem-nota (17,052.60) ≠ cota (449,499.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Murillo Gouvea",
+   "o_que": "notas (467,523.31) + sem-nota (0.00) ≠ cota (506,302.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Maia",
+   "o_que": "notas (507,883.80) + sem-nota (1,308.92) ≠ cota (533,113.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Weliton Prado",
+   "o_que": "notas (473,951.33) + sem-nota (0.00) ≠ cota (503,055.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcelo Álvaro Antônio",
+   "o_que": "notas (475,196.05) + sem-nota (0.00) ≠ cota (504,650.24)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mario Frias",
+   "o_que": "notas (408,734.34) + sem-nota (99,571.20) ≠ cota (522,870.62)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sâmia Bomfim",
+   "o_que": "notas (433,871.32) + sem-nota (60.62) ≠ cota (517,101.90)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Josivaldo JP",
+   "o_que": "notas (456,882.15) + sem-nota (922.56) ≠ cota (532,925.14)"
+  },
+  {
+   "ano": 2025,
+   "quem": "João Daniel",
+   "o_que": "notas (446,849.78) + sem-nota (0.00) ≠ cota (464,076.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jorge Braz",
+   "o_que": "notas (490,489.37) + sem-nota (2,539.59) ≠ cota (496,977.45)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Medeiros",
+   "o_que": "notas (473,789.06) + sem-nota (0.00) ≠ cota (546,013.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Maria Arraes",
+   "o_que": "notas (505,307.97) + sem-nota (0.00) ≠ cota (527,635.37)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado da Cunha",
+   "o_que": "notas (457,927.28) + sem-nota (30.32) ≠ cota (509,563.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Welter",
+   "o_que": "notas (484,301.39) + sem-nota (478.39) ≠ cota (524,409.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luciano Bivar",
+   "o_que": "notas (462,647.53) + sem-nota (633.75) ≠ cota (540,621.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mauricio Neves",
+   "o_que": "notas (453,338.12) + sem-nota (1,665.64) ≠ cota (506,681.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Emanuel Pinheiro Neto",
+   "o_que": "notas (496,880.98) + sem-nota (0.00) ≠ cota (516,661.73)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Magalhães",
+   "o_que": "notas (530,903.17) + sem-nota (0.00) ≠ cota (546,441.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Simone Marquetto",
+   "o_que": "notas (490,696.76) + sem-nota (0.00) ≠ cota (510,669.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Professora Luciene Cavalcante",
+   "o_que": "notas (398,410.99) + sem-nota (818.30) ≠ cota (497,868.55)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodrigo Valadares",
+   "o_que": "notas (359,572.61) + sem-nota (763.18) ≠ cota (459,954.52)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aécio Neves",
+   "o_que": "notas (427,978.20) + sem-nota (0.00) ≠ cota (500,228.82)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Carlos Busato",
+   "o_que": "notas (545,271.11) + sem-nota (0.00) ≠ cota (571,971.96)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ismael Alexandrino",
+   "o_que": "notas (421,152.82) + sem-nota (57,627.54) ≠ cota (492,196.94)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniela Reinehr",
+   "o_que": "notas (514,214.12) + sem-nota (0.00) ≠ cota (542,905.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcos Pollon",
+   "o_que": "notas (514,086.84) + sem-nota (581.39) ≠ cota (572,826.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Lupion",
+   "o_que": "notas (452,160.74) + sem-nota (7,493.82) ≠ cota (538,164.45)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Robinson Faria",
+   "o_que": "notas (535,092.07) + sem-nota (0.00) ≠ cota (544,128.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Arlindo Chinaglia",
+   "o_que": "notas (458,789.80) + sem-nota (3,941.56) ≠ cota (488,992.24)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rosângela Reis",
+   "o_que": "notas (488,087.98) + sem-nota (0.00) ≠ cota (516,648.76)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegada Ione",
+   "o_que": "notas (462,960.93) + sem-nota (3,626.60) ≠ cota (501,935.40)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Campos",
+   "o_que": "notas (528,305.21) + sem-nota (27,434.00) ≠ cota (590,356.14)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulão",
+   "o_que": "notas (444,382.20) + sem-nota (0.00) ≠ cota (481,416.27)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Duda Salabert",
+   "o_que": "notas (381,166.19) + sem-nota (0.00) ≠ cota (469,548.74)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Marcelo Freitas",
+   "o_que": "notas (488,571.27) + sem-nota (0.00) ≠ cota (501,288.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zeca Dirceu",
+   "o_que": "notas (448,879.76) + sem-nota (0.00) ≠ cota (500,885.24)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Claudio Cajado",
+   "o_que": "notas (468,206.57) + sem-nota (0.00) ≠ cota (503,535.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Assis",
+   "o_que": "notas (449,446.51) + sem-nota (0.00) ≠ cota (457,002.70)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Matheus Noronha",
+   "o_que": "notas (449,926.02) + sem-nota (2,963.48) ≠ cota (570,816.39)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Elmar Nascimento",
+   "o_que": "notas (348,043.84) + sem-nota (1,225.02) ≠ cota (465,145.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ribamar Silva",
+   "o_que": "notas (480,949.74) + sem-nota (32.87) ≠ cota (509,995.13)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rafael Simoes",
+   "o_que": "notas (472,882.51) + sem-nota (65.74) ≠ cota (494,419.76)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ana Paula Lima",
+   "o_que": "notas (503,228.85) + sem-nota (0.00) ≠ cota (551,553.71)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Renildo Calheiros",
+   "o_que": "notas (418,151.63) + sem-nota (3,020.04) ≠ cota (457,390.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luciano Alves",
+   "o_que": "notas (436,448.41) + sem-nota (0.00) ≠ cota (524,106.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alberto Fraga",
+   "o_que": "notas (427,536.28) + sem-nota (0.00) ≠ cota (443,898.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Cobalchini",
+   "o_que": "notas (483,681.40) + sem-nota (4,068.43) ≠ cota (546,053.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Claudio Mariano",
+   "o_que": "notas (511,089.19) + sem-nota (0.00) ≠ cota (546,027.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Otto Alencar Filho",
+   "o_que": "notas (451,578.46) + sem-nota (0.00) ≠ cota (461,299.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Leônidas Cristino",
+   "o_que": "notas (464,251.73) + sem-nota (16,872.86) ≠ cota (539,559.42)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Joaquim Passarinho",
+   "o_que": "notas (485,204.49) + sem-nota (2,718.67) ≠ cota (558,974.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nely Aquino",
+   "o_que": "notas (414,512.80) + sem-nota (0.00) ≠ cota (443,648.66)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Nelto",
+   "o_que": "notas (493,381.45) + sem-nota (0.00) ≠ cota (495,577.32)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Mário Heringer",
+   "o_que": "notas (465,127.97) + sem-nota (32.87) ≠ cota (511,185.52)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bruno Farias",
+   "o_que": "notas (500,625.17) + sem-nota (324.52) ≠ cota (512,062.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Isnaldo Bulhões Jr.",
+   "o_que": "notas (297,074.60) + sem-nota (1,547.57) ≠ cota (427,203.06)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ana Pimentel",
+   "o_que": "notas (477,252.19) + sem-nota (0.00) ≠ cota (496,300.75)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Gastão",
+   "o_que": "notas (500,719.38) + sem-nota (4,405.42) ≠ cota (584,245.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Abi-Ackel",
+   "o_que": "notas (444,637.25) + sem-nota (909.12) ≠ cota (490,618.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zé Silva",
+   "o_que": "notas (475,736.18) + sem-nota (0.00) ≠ cota (508,727.00)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Palumbo",
+   "o_que": "notas (433,361.72) + sem-nota (49,850.58) ≠ cota (507,144.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Hugo Leal",
+   "o_que": "notas (411,454.41) + sem-nota (773.72) ≠ cota (489,007.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Julio Cesar Ribeiro",
+   "o_que": "notas (429,809.48) + sem-nota (0.00) ≠ cota (451,734.28)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernanda Melchionna",
+   "o_que": "notas (449,263.56) + sem-nota (621.98) ≠ cota (520,086.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lucas Redecker",
+   "o_que": "notas (406,341.57) + sem-nota (2,456.18) ≠ cota (486,617.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ana Paula Leão",
+   "o_que": "notas (468,657.06) + sem-nota (38,458.00) ≠ cota (513,827.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Da Vitoria",
+   "o_que": "notas (498,112.99) + sem-nota (0.00) ≠ cota (536,573.96)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Beto Richa",
+   "o_que": "notas (488,461.47) + sem-nota (46.72) ≠ cota (522,223.19)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiza Erundina",
+   "o_que": "notas (430,336.13) + sem-nota (27,528.00) ≠ cota (507,827.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pauderney Avelino",
+   "o_que": "notas (547,278.32) + sem-nota (0.00) ≠ cota (580,813.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Antônio Doido",
+   "o_que": "notas (420,180.17) + sem-nota (0.00) ≠ cota (432,522.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Reginaldo Lopes",
+   "o_que": "notas (387,390.18) + sem-nota (874.98) ≠ cota (492,389.90)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Silvye Alves",
+   "o_que": "notas (416,924.36) + sem-nota (74,941.72) ≠ cota (511,541.28)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Célio Studart",
+   "o_que": "notas (542,162.09) + sem-nota (2,875.09) ≠ cota (589,834.81)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Igor Timo",
+   "o_que": "notas (476,015.34) + sem-nota (0.00) ≠ cota (502,963.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carlos Sampaio",
+   "o_que": "notas (439,523.41) + sem-nota (5,187.34) ≠ cota (520,409.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Miguel Lombardi",
+   "o_que": "notas (300,999.84) + sem-nota (46,864.02) ≠ cota (353,569.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Salles",
+   "o_que": "notas (501,509.43) + sem-nota (0.00) ≠ cota (522,678.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Arthur Lira",
+   "o_que": "notas (250,666.13) + sem-nota (124,567.27) ≠ cota (435,403.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ivan Valente",
+   "o_que": "notas (513,534.88) + sem-nota (0.00) ≠ cota (534,608.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bia Kicis",
+   "o_que": "notas (413,377.26) + sem-nota (0.00) ≠ cota (416,001.23)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pezenti",
+   "o_que": "notas (399,322.81) + sem-nota (172.78) ≠ cota (404,801.86)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Junio Amaral",
+   "o_que": "notas (385,920.82) + sem-nota (0.00) ≠ cota (416,922.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bruno Ganem",
+   "o_que": "notas (479,298.28) + sem-nota (0.00) ≠ cota (498,294.39)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Célia Xakriabá",
+   "o_que": "notas (442,250.17) + sem-nota (0.00) ≠ cota (491,539.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marangoni",
+   "o_que": "notas (473,237.48) + sem-nota (0.00) ≠ cota (504,090.64)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Guidi",
+   "o_que": "notas (517,887.77) + sem-nota (0.00) ≠ cota (548,121.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Félix Mendonça Júnior",
+   "o_que": "notas (482,474.21) + sem-nota (0.00) ≠ cota (500,340.61)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Zucco",
+   "o_que": "notas (417,652.84) + sem-nota (0.00) ≠ cota (487,200.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Danrlei de Deus Hinterholz",
+   "o_que": "notas (387,926.55) + sem-nota (8,618.21) ≠ cota (473,055.06)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Yury do Paredão",
+   "o_que": "notas (463,185.44) + sem-nota (56.88) ≠ cota (534,419.90)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jonas Donizette",
+   "o_que": "notas (510,135.65) + sem-nota (187.87) ≠ cota (534,635.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rosana Valle",
+   "o_que": "notas (453,105.74) + sem-nota (93.49) ≠ cota (470,909.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dimas Fabiano",
+   "o_que": "notas (456,360.61) + sem-nota (0.00) ≠ cota (471,869.26)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carlos Veras",
+   "o_que": "notas (566,538.57) + sem-nota (0.00) ≠ cota (574,655.74)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aureo Ribeiro",
+   "o_que": "notas (363,488.49) + sem-nota (2,263.88) ≠ cota (482,724.41)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pinheirinho",
+   "o_que": "notas (349,128.82) + sem-nota (58,248.00) ≠ cota (419,422.43)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodrigo Gambale",
+   "o_que": "notas (484,561.22) + sem-nota (32.87) ≠ cota (515,461.54)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Júnior Ferrari",
+   "o_que": "notas (339,442.61) + sem-nota (0.00) ≠ cota (383,150.21)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Chris Tonietto",
+   "o_que": "notas (349,450.63) + sem-nota (4,695.42) ≠ cota (453,141.98)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Altineu Côrtes",
+   "o_que": "notas (378,578.15) + sem-nota (0.00) ≠ cota (451,891.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniel Trzeciak",
+   "o_que": "notas (491,340.34) + sem-nota (0.00) ≠ cota (531,571.08)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lula da Fonte",
+   "o_que": "notas (510,864.79) + sem-nota (0.00) ≠ cota (556,622.13)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Doutor Luizinho",
+   "o_que": "notas (410,278.14) + sem-nota (784.45) ≠ cota (464,891.07)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Priante",
+   "o_que": "notas (285,523.56) + sem-nota (12,133.34) ≠ cota (410,905.30)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aliel Machado",
+   "o_que": "notas (495,844.41) + sem-nota (0.00) ≠ cota (544,653.45)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Helena Lima",
+   "o_que": "notas (593,410.89) + sem-nota (0.00) ≠ cota (646,009.82)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alencar Santana",
+   "o_que": "notas (483,992.47) + sem-nota (0.00) ≠ cota (522,833.81)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lindbergh Farias",
+   "o_que": "notas (292,651.25) + sem-nota (5,446.23) ≠ cota (457,875.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Castro Neto",
+   "o_que": "notas (545,073.79) + sem-nota (0.00) ≠ cota (564,980.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Saulo Pedroso",
+   "o_que": "notas (503,468.30) + sem-nota (0.00) ≠ cota (513,697.61)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Helio Lopes",
+   "o_que": "notas (329,036.38) + sem-nota (0.00) ≠ cota (432,708.52)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Maria Rosas",
+   "o_que": "notas (484,643.30) + sem-nota (1,339.20) ≠ cota (501,290.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "David Soares",
+   "o_que": "notas (471,987.88) + sem-nota (0.00) ≠ cota (534,864.23)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Daniela do Waguinho",
+   "o_que": "notas (265,029.41) + sem-nota (0.00) ≠ cota (348,765.87)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jack Rocha",
+   "o_que": "notas (423,320.95) + sem-nota (58,247.77) ≠ cota (520,371.29)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodrigo de Castro",
+   "o_que": "notas (468,243.63) + sem-nota (158.87) ≠ cota (506,847.76)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fred Costa",
+   "o_que": "notas (446,179.19) + sem-nota (0.00) ≠ cota (495,754.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Alex Manente",
+   "o_que": "notas (423,120.35) + sem-nota (0.00) ≠ cota (476,162.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Soraya Santos",
+   "o_que": "notas (317,387.50) + sem-nota (2,489.58) ≠ cota (421,656.00)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Victor Linhalis",
+   "o_que": "notas (466,462.83) + sem-nota (74,940.00) ≠ cota (556,502.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "João Cury",
+   "o_que": "notas (488,763.14) + sem-nota (0.00) ≠ cota (506,324.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Adilson Barroso",
+   "o_que": "notas (486,018.80) + sem-nota (0.00) ≠ cota (511,859.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Bibo Nunes",
+   "o_que": "notas (557,790.37) + sem-nota (0.00) ≠ cota (569,397.21)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Ramagem",
+   "o_que": "notas (326,889.58) + sem-nota (0.00) ≠ cota (391,026.62)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Glauber Braga",
+   "o_que": "notas (377,953.70) + sem-nota (0.00) ≠ cota (409,753.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Domingos Sávio",
+   "o_que": "notas (500,797.65) + sem-nota (0.00) ≠ cota (521,312.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fernando Coelho Filho",
+   "o_que": "notas (436,497.98) + sem-nota (0.00) ≠ cota (507,636.84)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Philippe de Orleans e Bragança",
+   "o_que": "notas (476,591.98) + sem-nota (0.00) ≠ cota (517,874.96)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Newton Cardoso Jr",
+   "o_que": "notas (477,901.00) + sem-nota (2,637.66) ≠ cota (499,241.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Enfermeira Rejane",
+   "o_que": "notas (301,764.96) + sem-nota (46,535.44) ≠ cota (390,687.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carlos Henrique Gaguim",
+   "o_que": "notas (499,849.64) + sem-nota (0.00) ≠ cota (511,018.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pedro Aihara",
+   "o_que": "notas (394,851.30) + sem-nota (0.00) ≠ cota (413,937.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "AJ Albuquerque",
+   "o_que": "notas (303,841.01) + sem-nota (2,692.04) ≠ cota (363,308.32)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Any Ortiz",
+   "o_que": "notas (302,792.22) + sem-nota (4,245.87) ≠ cota (343,212.50)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dandara",
+   "o_que": "notas (473,035.32) + sem-nota (0.00) ≠ cota (514,335.78)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Julia Zanatta",
+   "o_que": "notas (486,840.49) + sem-nota (1,459.96) ≠ cota (521,728.56)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Antonio Carlos Rodrigues",
+   "o_que": "notas (358,306.17) + sem-nota (2,153.43) ≠ cota (434,817.35)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Euclydes Pettersen",
+   "o_que": "notas (286,301.53) + sem-nota (0.00) ≠ cota (325,964.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Jorge Goetten",
+   "o_que": "notas (302,446.79) + sem-nota (415.56) ≠ cota (355,786.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Charles Fernandes",
+   "o_que": "notas (453,610.52) + sem-nota (0.00) ≠ cota (462,919.18)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rodolfo Nogueira",
+   "o_que": "notas (570,068.96) + sem-nota (0.00) ≠ cota (573,482.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gilson Daniel",
+   "o_que": "notas (497,716.81) + sem-nota (0.00) ≠ cota (523,723.27)"
+  },
+  {
+   "ano": 2025,
+   "quem": "José Rocha",
+   "o_que": "notas (286,541.63) + sem-nota (0.00) ≠ cota (316,171.00)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Dr. Zacharias Calil",
+   "o_que": "notas (469,066.04) + sem-nota (0.00) ≠ cota (476,473.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gisela Simona",
+   "o_que": "notas (449,767.45) + sem-nota (28,151.42) ≠ cota (500,397.72)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Diego Garcia",
+   "o_que": "notas (509,701.80) + sem-nota (1,699.42) ≠ cota (539,413.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Julio Arcoverde",
+   "o_que": "notas (424,598.55) + sem-nota (628.58) ≠ cota (477,056.46)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Carol Dartora",
+   "o_que": "notas (483,957.01) + sem-nota (998.77) ≠ cota (528,913.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "André Fernandes",
+   "o_que": "notas (371,773.34) + sem-nota (6,737.66) ≠ cota (433,977.80)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Pimenta",
+   "o_que": "notas (514,890.60) + sem-nota (0.00) ≠ cota (534,113.64)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vicentinho Júnior",
+   "o_que": "notas (175,011.79) + sem-nota (6,198.93) ≠ cota (241,751.75)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luis Tibé",
+   "o_que": "notas (386,628.28) + sem-nota (1,124.39) ≠ cota (482,571.57)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Elcione Barbalho",
+   "o_que": "notas (173,096.27) + sem-nota (948.11) ≠ cota (298,222.56)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gilson Marques",
+   "o_que": "notas (186,541.13) + sem-nota (440.57) ≠ cota (223,285.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Celso Russomanno",
+   "o_que": "notas (264,051.95) + sem-nota (5,766.76) ≠ cota (316,900.37)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nikolas Ferreira",
+   "o_que": "notas (389,263.25) + sem-nota (66.43) ≠ cota (463,434.64)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Carlos Motta",
+   "o_que": "notas (310,705.56) + sem-nota (0.00) ≠ cota (343,597.58)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Enfermeira Ana Paula",
+   "o_que": "notas (483,439.76) + sem-nota (0.00) ≠ cota (505,210.15)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcelo Moraes",
+   "o_que": "notas (282,175.81) + sem-nota (931.76) ≠ cota (293,818.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Amom Mandel",
+   "o_que": "notas (40,480.83) + sem-nota (0.00) ≠ cota (101,745.77)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Pastor Sargento Isidório",
+   "o_que": "notas (114,089.65) + sem-nota (0.00) ≠ cota (129,519.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcel van Hattem",
+   "o_que": "notas (258,139.73) + sem-nota (0.00) ≠ cota (275,729.25)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vinicius Carvalho",
+   "o_que": "notas (400,197.15) + sem-nota (5,183.27) ≠ cota (488,353.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Douglas Viegas",
+   "o_que": "notas (257,733.60) + sem-nota (2,825.68) ≠ cota (351,437.83)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Alexandre Barbosa",
+   "o_que": "notas (170,483.20) + sem-nota (0.00) ≠ cota (265,113.08)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Guilherme Boulos",
+   "o_que": "notas (374,273.91) + sem-nota (0.00) ≠ cota (426,092.31)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rosangela Moro",
+   "o_que": "notas (382,636.89) + sem-nota (0.00) ≠ cota (429,093.40)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Caroline de Toni",
+   "o_que": "notas (319,215.50) + sem-nota (0.00) ≠ cota (370,221.10)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Barros",
+   "o_que": "notas (336,190.23) + sem-nota (0.00) ≠ cota (429,306.33)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fábio Teruel",
+   "o_que": "notas (197,336.39) + sem-nota (68,954.78) ≠ cota (278,459.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Fernando Vampiro",
+   "o_que": "notas (396,970.06) + sem-nota (0.00) ≠ cota (432,208.08)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Juscelino Filho",
+   "o_que": "notas (295,459.47) + sem-nota (0.00) ≠ cota (399,718.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcelo Queiroz",
+   "o_que": "notas (338,264.14) + sem-nota (0.00) ≠ cota (343,810.82)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Marcio Alvino",
+   "o_que": "notas (42,692.55) + sem-nota (0.00) ≠ cota (57,345.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Adriana Ventura",
+   "o_que": "notas (92,985.58) + sem-nota (0.00) ≠ cota (104,693.75)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Caio Vianna",
+   "o_que": "notas (202,836.99) + sem-nota (60,400.73) ≠ cota (286,868.86)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Gilvan da Federal",
+   "o_que": "notas (301,422.93) + sem-nota (42,749.22) ≠ cota (372,101.93)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Baleia Rossi",
+   "o_que": "notas (354,348.22) + sem-nota (0.00) ≠ cota (377,205.07)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lenir de Assis",
+   "o_que": "notas (347,679.09) + sem-nota (1,867.07) ≠ cota (440,514.36)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Delegado Caveira",
+   "o_que": "notas (266,149.23) + sem-nota (0.00) ≠ cota (271,821.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Kim Kataguiri",
+   "o_que": "notas (95,689.76) + sem-nota (0.00) ≠ cota (151,751.34)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sargento Fahur",
+   "o_que": "notas (198,928.90) + sem-nota (0.00) ≠ cota (258,866.49)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Abrão",
+   "o_que": "notas (332,630.06) + sem-nota (45.47) ≠ cota (353,340.03)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Professora Goreth",
+   "o_que": "notas (338,581.09) + sem-nota (0.00) ≠ cota (335,026.27)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lázaro Botelho",
+   "o_que": "notas (291,049.94) + sem-nota (0.00) ≠ cota (289,608.44)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fabio Reis",
+   "o_que": "notas (184,081.57) + sem-nota (828.75) ≠ cota (224,304.24)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Hildo Rocha",
+   "o_que": "notas (416,119.52) + sem-nota (0.00) ≠ cota (459,706.89)"
+  },
+  {
+   "ano": 2025,
+   "quem": "ANDRÉ ABDON",
+   "o_que": "notas (203,624.51) + sem-nota (3,188.48) ≠ cota (241,581.88)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Professora Marcivania",
+   "o_que": "notas (225,924.22) + sem-nota (0.00) ≠ cota (239,939.60)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Rafael Fera o Fiscal do Povo",
+   "o_que": "notas (205,412.80) + sem-nota (0.00) ≠ cota (242,715.82)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Tiago Dimas",
+   "o_que": "notas (207,000.68) + sem-nota (0.00) ≠ cota (222,731.60)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Luiz Antonio Corrêa",
+   "o_que": "notas (143,816.93) + sem-nota (0.00) ≠ cota (153,555.38)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Missionário José Olimpio",
+   "o_que": "notas (233,433.55) + sem-nota (336.66) ≠ cota (240,620.60)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Fatima Pelaes",
+   "o_que": "notas (110,034.36) + sem-nota (0.00) ≠ cota (131,278.47)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Paulo Lemos",
+   "o_que": "notas (25,010.64) + sem-nota (1,964.35) ≠ cota (54,468.91)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Nelinho Freitas",
+   "o_que": "notas (173,089.99) + sem-nota (0.00) ≠ cota (186,618.85)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Elmano Férrer",
+   "o_que": "notas (74,061.01) + sem-nota (4,160.66) ≠ cota (84,447.48)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Coronel Armando",
+   "o_que": "notas (181,874.33) + sem-nota (0.00) ≠ cota (183,653.22)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sérgio Brito",
+   "o_que": "notas (39,408.76) + sem-nota (0.00) ≠ cota (61,090.69)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Aline Gurgel",
+   "o_que": "notas (1.14) + sem-nota (0.00) ≠ cota (2,272.20)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Ricardo Galvão",
+   "o_que": "notas (49,460.68) + sem-nota (0.00) ≠ cota (52,823.12)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Lucas Abrahao",
+   "o_que": "notas (53,345.50) + sem-nota (0.00) ≠ cota (64,954.79)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Guilherme Derrite",
+   "o_que": "notas (4,288.95) + sem-nota (0.00) ≠ cota (19,743.17)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Sergio Santos Rodrigues",
+   "o_que": "notas (15,084.37) + sem-nota (784.32) ≠ cota (26,713.53)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Beto Preto",
+   "o_que": "notas (993.00) + sem-nota (0.00) ≠ cota (5,876.01)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Vanderlan Alves",
+   "o_que": "notas (36,967.88) + sem-nota (4,074.64) ≠ cota (44,182.11)"
+  },
+  {
+   "ano": 2025,
+   "quem": "Heloísa Helena",
+   "o_que": "notas (15,194.40) + sem-nota (0.00) ≠ cota (21,423.25)"
+  }
+ ],
  "amarelo": [
   {
    "ano": "todos",
@@ -13,22 +2544,17 @@
   {
    "ano": "todos",
    "quem": "sem nota no arquivo aberto",
-   "o_que": "1574 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
+   "o_que": "839 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
   },
   {
    "ano": "todos",
    "quem": "cota líquida negativa",
    "o_que": "10 ficha(s) com cota negativa — devoluções superaram os gastos (quase sempre mandato de 1 mês)"
-  },
-  {
-   "ano": 2026,
-   "quem": "ano corrente",
-   "o_que": "1 ficha(s) com o total oficial já publicado e o detalhamento ainda a caminho"
   }
  ],
  "conferidos": {
   "anos": 18,
-  "deputado_ano": 11031,
+  "deputado_ano": 11033,
   "arquivos_notas": 11030
  }
 }
