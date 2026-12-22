@@ -600,7 +600,8 @@ def main(argv=None):
             atual_f = ler(arq_f, {}) or {}
             ja_tem = atual_f.get("formato") == 2 and atual_f.get("versao_linhas") == notas.VERSAO_LINHAS
             sem_grupos = not (SAIDA / str(ano) / "forn_grupos").is_dir()
-            if not ja_tem or sem_grupos or args.notas or hoje.weekday() == config.DIA_DA_SEMANA_NOTAS:
+            # ano fechado: totais e notas são gravados juntos, senão a soma das notas deixa de bater com a cota
+            if not ja_tem or sem_grupos or args.notas or ano < hoje.year or hoje.weekday() == config.DIA_DA_SEMANA_NOTAS:
                 log.info("  notas e fornecedores de %s...", ano)
                 dprep = notas.preparar(ceap_df)
                 for dep_id, conteudo in notas.notas_por_deputado(dprep, ano).items():
