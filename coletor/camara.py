@@ -165,12 +165,16 @@ def _col_txt(df, nome):
     return df[nome].fillna("").astype(str).str.strip()
 
 
-def corrigir_sinal(doc: pd.Series, glosa: pd.Series, liq: pd.Series) -> pd.Series:
-    """Desde 22/12/2026 a Câmara publica muitas notas comuns com o valor líquido negativo (documento de R$ 100,
-    líquido de -R$ 100). O líquido é documento - glosa: quando os três batem a não ser pelo sinal, vale o sinal
-    certo. Estorno de verdade tem o próprio documento negativo e fica como está."""
-    trocado = (doc > 0) & (liq < 0) & ((liq + doc - glosa).abs() < 0.015) & (doc - glosa > 0)
-    return liq.where(~trocado, -liq)
+def corrigir_sinal(descricao: pd.Series, doc: pd.Series, liq: pd.Series) -> pd.Series:
+    """Em 22/12/2026 a Câmara passou a publicar os REEMBOLSOS com o valor líquido de sinal invertido (nota de R$ 100
+    vira -R$ 100; desconto de R$ 100 vira +R$ 100). As passagens compradas direto pela Câmara (SIGEPA e RPA) não mudaram.
+    Conferido nota a nota com o que já estava gravado em 2017, 2024 e 2025. Só inverte se o arquivo estiver mesmo
+    trocado (a maioria dos reembolsos com documento positivo e líquido negativo); arquivo normal passa sem mudança."""
+    reembolso = ~descricao.fillna("").str.upper().str.contains(r"SIGEPA|RPA\b", regex=True)
+    base = reembolso & (doc > 0) & (liq != 0)
+    if not base.any() or (liq[base] < 0).mean() < 0.5:
+        return liq
+    return liq.where(~reembolso, -liq)
 
 
 def ler_ceap_csv(conteudo: bytes) -> pd.DataFrame:
@@ -199,7 +203,7 @@ def ler_ceap_csv(conteudo: bytes) -> pd.DataFrame:
         "cpf_dep": _col_txt(df, "cpf"),
     })
     if "vlrDocumento" in df.columns:
-        out["valor"] = corrigir_sinal(df["vlrDocumento"].map(br_para_float), out["glosa"], out["valor"])
+        out["valor"] = corrigir_sinal(df["txtDescricao"], df["vlrDocumento"].map(br_para_float), out["valor"])
     # lançamentos de complemento do auxílio-moradia não são fornecedores
     forn_norm = out["fornecedor"].str.upper()
     aux = forn_norm.str.contains("AUX", na=False) & forn_norm.str.contains("MORADIA", na=False) & (out["cnpj_cpf"].str.strip() == "")

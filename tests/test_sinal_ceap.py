@@ -7,8 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from coletor.camara import corrigir_sinal  # noqa: E402
 
+DESC = pd.Series(["COMBUSTÍVEIS", "TELEFONIA", "SERVIÇOS POSTAIS", "COMPLEMENTAÇÃO DO AUXÍLIO-MORADIA", "PASSAGEM AÉREA - SIGEPA",
+                  "PASSAGEM AÉREA - RPA", "PASSAGEM AÉREA - REEMBOLSO"])
+DOC = pd.Series([100.0, 80.0, -61.4, 50.0, 900.0, -300.0, 70.0])
+CERTO = [100.0, 60.0, 61.4, -50.0, 900.0, -300.0, 70.0]
 
-def test_sinal_trocado_pela_camara_e_corrigido_e_estorno_fica():
-    doc, glosa = pd.Series([100.0, 100.0, -50.0, 100.0, 30.0]), pd.Series([0.0, 10.0, 0.0, 0.0, 30.0])
-    liq = pd.Series([-100.0, -90.0, -50.0, 100.0, 0.0])
-    assert corrigir_sinal(doc, glosa, liq).tolist() == [100.0, 90.0, -50.0, 100.0, 0.0]
+
+def test_arquivo_com_sinal_trocado():
+    assert corrigir_sinal(DESC, DOC, pd.Series([-100.0, -60.0, -61.4, 50.0, 900.0, -300.0, -70.0])).tolist() == CERTO
+
+
+def test_arquivo_normal_nao_muda():
+    assert corrigir_sinal(DESC, DOC, pd.Series(CERTO)).tolist() == CERTO
