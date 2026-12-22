@@ -165,6 +165,14 @@ def _col_txt(df, nome):
     return df[nome].fillna("").astype(str).str.strip()
 
 
+def corrigir_sinal(doc: pd.Series, glosa: pd.Series, liq: pd.Series) -> pd.Series:
+    """Desde 22/12/2026 a Câmara publica muitas notas comuns com o valor líquido negativo (documento de R$ 100,
+    líquido de -R$ 100). O líquido é documento - glosa: quando os três batem a não ser pelo sinal, vale o sinal
+    certo. Estorno de verdade tem o próprio documento negativo e fica como está."""
+    trocado = (doc > 0) & (liq < 0) & ((liq + doc - glosa).abs() < 0.015) & (doc - glosa > 0)
+    return liq.where(~trocado, -liq)
+
+
 def ler_ceap_csv(conteudo: bytes) -> pd.DataFrame:
     df = pd.read_csv(io.BytesIO(conteudo), sep=";", dtype=str,
                      encoding="utf-8-sig", low_memory=False)
@@ -190,6 +198,8 @@ def ler_ceap_csv(conteudo: bytes) -> pd.DataFrame:
         "ide": _col_txt(df, "ideDocumento"),
         "cpf_dep": _col_txt(df, "cpf"),
     })
+    if "vlrDocumento" in df.columns:
+        out["valor"] = corrigir_sinal(df["vlrDocumento"].map(br_para_float), out["glosa"], out["valor"])
     # lançamentos de complemento do auxílio-moradia não são fornecedores
     forn_norm = out["fornecedor"].str.upper()
     aux = forn_norm.str.contains("AUX", na=False) & forn_norm.str.contains("MORADIA", na=False) & (out["cnpj_cpf"].str.strip() == "")
