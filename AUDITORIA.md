@@ -1,6 +1,6 @@
 # Auditoria automática — Deputados federais
 
-Gerado em: 2026-12-22 (pelo robô, ao fim da coleta)
+Gerado em: 2026-12-23 (pelo robô, ao fim da coleta)
 
 ## Resultado: ✅  TUDO BATE
 
