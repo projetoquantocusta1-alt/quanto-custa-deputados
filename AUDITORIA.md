@@ -1,10 +1,10 @@
 # Auditoria automática — Deputados federais
 
-Gerado em: 2026-12-23 (pelo robô, ao fim da coleta)
+Gerado em: 2026-12-24 (pelo robô, ao fim da coleta)
 
 ## Resultado: ✅  TUDO BATE
 
-Conferidos: 18 anos, 11033 fichas de deputado-ano, 11030 arquivos de notas.
+Conferidos: 18 anos, 11031 fichas de deputado-ano, 11030 arquivos de notas.
 
 ## 🔴 Para investigar
 
@@ -13,8 +13,9 @@ _Nada. Nenhuma conta deixou de fechar._
 ## 🟡 Diferenças esperadas (normais, não são erro)
 
 - **todos · estornos** — 208102 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais
-- **todos · sem nota no arquivo aberto** — 839 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)
+- **todos · sem nota no arquivo aberto** — 1292 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)
 - **todos · cota líquida negativa** — 10 ficha(s) com cota negativa — devoluções superaram os gastos (quase sempre mandato de 1 mês)
+- **2026 · ano corrente** — 1 ficha(s) com o total oficial já publicado e o detalhamento ainda a caminho
 
 ## 🟢 Checagens que passaram
 
