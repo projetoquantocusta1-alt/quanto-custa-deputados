@@ -64,10 +64,10 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     tipoPt: "", pag: "inicio", graficos: {}, cache: {}, deps: [], nomes: {} };
   const corrigir = () => $("#f-ipca").checked;
   // Erro na fonte: a Câmara publica cada nota deste deputado duas vezes (mesmo número interno, tudo igual).
-  // {id: {ano: [cota publicada, cota contando cada nota uma vez]}}. Se a Câmara corrigir o arquivo, o valor muda e o aviso some sozinho.
-  const NOTAS_EM_DOBRO = { 160634: { 2011: [198170, 101992], 2012: [37630, 18885], 2013: [923620, 492830], 2014: [1023343, 567156], 2015: [86706, 44416] } };
+  // {id: {ano: [cota publicada, cota contando cada nota uma vez, posição por custo total com essa cota]}}. Se a Câmara corrigir o arquivo, o valor muda e o aviso some sozinho.
+  const NOTAS_EM_DOBRO = { 160634: { 2011: [198170, 101992, 544], 2012: [37630, 18885, 558], 2013: [923620, 492830, 4], 2014: [1023343, 567156, 1], 2015: [86706, 44416, 561] } };
   const avisoDobro = (d, ano, RR) => { const x = NOTAS_EM_DOBRO[d.id]?.[ano]; if (!x || Math.abs((d.custos.cota_parlamentar || 0) - x[0]) > 5) return "";
-    return `<p class="aviso" style="margin:10px 0"><b>Este valor pode estar em dobro.</b> No arquivo oficial da Câmara, todas as notas da cota deste deputado em ${ano}, menos as de telefone e correio, aparecem duas vezes, com o mesmo número de registro, data, fornecedor e valor. Contando cada nota uma vez só, a cota seria de cerca de <b>${brl(RR(x[1]))}</b>, e não ${brl(RR(x[0]))}. Mantemos o número publicado pela Câmara, que é o mesmo da página oficial, mas ele não deve ser usado para dizer que o deputado gastou mais que os outros.</p>`; };
+    return `<p class="aviso" style="margin:10px 0"><b>A cota deste deputado pode estar em dobro.</b> No arquivo oficial da Câmara, todas as notas da cota deste deputado em ${ano}, menos as de telefone e correio, aparecem duas vezes, com o mesmo número de registro, data, fornecedor e valor. Contando cada nota uma vez só, a cota seria de cerca de <b>${brl(RR(x[1]))}</b>, e não ${brl(RR(x[0]))}. Mantemos o número publicado pela Câmara, que é o mesmo da página oficial. ${x[2] === d.posicao ? `Mesmo contando uma vez só, ele continuaria em ${x[2]}º lugar entre os mais caros do ano.` : `Contando uma vez só, ele passaria do ${d.posicao}º para o ${x[2]}º lugar entre os mais caros do ano.`}</p>`; };
   const ehTotal = (r = E.resumo) => !!r?.total;
   const rotuloAno = (r = E.resumo) => (ehTotal(r) ? `${r.anos[0]}–${r.anos[r.anos.length - 1]}` : String(r?.ano ?? ""));
   const fator = (r = E.resumo) => (corrigir() ? (r?.fator_ipca || 1) : 1);
@@ -1898,7 +1898,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
       $("#d-corpo").innerHTML = `
         <div class="d-cab"><img src="dados/fotos/${d.id}.jpg" data-alt="${esc(d.foto || "")}" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.style.visibility='hidden'}">
           <div><h2 id="d-nome">${esc(d.nome)}</h2><div class="sub">${esc(d.partido || "")}-${esc(d.uf || "")} · ${d.meses} ${d.meses === 1 ? "mês" : "meses"} em exercício em ${ano}</div>
-            <div class="selo-pos ${frasePosicao(d.posicao, rs?.deputados?.length || 0, d.sexo).barato ? "barato" : ""}">${esc(textoPosicao(d, rs?.deputados?.length || 0))} em ${ano}</div></div></div>
+            ${avisoDobro(d, ano, RR) && NOTAS_EM_DOBRO[d.id][ano][2] !== d.posicao ? `<div class="etq">Posição no ranking em dúvida: veja o aviso</div>` : `<div class="selo-pos ${frasePosicao(d.posicao, rs?.deputados?.length || 0, d.sexo).barato ? "barato" : ""}">${esc(textoPosicao(d, rs?.deputados?.length || 0))} em ${ano}</div>`}</div></div>
         <div class="sub">Custo do mandato em ${ano}${F > 1.0005 ? " (valores de hoje)" : ""}</div>
         <div class="d-total">${brl(RR(d.custo_mandato), 2)}</div>
         <div class="sub">${brl(RR(d.custo_mensal_medio))} por mês, em média${d.cota_uso != null ? ` · usou ${nf(d.cota_uso * 100)}% da cota disponível` : ""}</div>
