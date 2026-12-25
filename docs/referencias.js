@@ -8,12 +8,12 @@ window.REFERENCIAS = {
     percentual: 0.80,
     grupos: [
       // [nome, expressão que reconhece o tipo de gasto da cota]
-      ["Transporte (passagens, carros, combustível, fretamentos, táxi)", "passage|ve[ií]cul|combust|fretamento|t[aá]xi|ped[aá]gio|sem nota"],
+      ["Transporte (passagens, carros, combustível, fretamentos, táxi)", "passage|ve[ií]cul|combust|fretamento|t[aá]xi|ped[aá]gio"],
       ["Alimentação", "aliment"],
       ["Viagens (hospedagem)", "hosped"],
       ["Divulgação do mandato", "divulga"],
     ],
-    nota: "Desde agosto de 2025, as passagens aéreas compradas pelo sistema da Câmara não têm nota no arquivo aberto e aparecem como \"Sem nota no arquivo aberto\": contam como transporte.",
+    nota: "O que a Câmara publica sem nota fica de fora: não dá para saber o que foi.",
   },
   itens: [
     { id: "escola", nome: "escolas de tempo integral", unidade: "escola", plural: "escolas", feminino: true, construcao: 10_100_000, ano_funcionando: 4_070_000,

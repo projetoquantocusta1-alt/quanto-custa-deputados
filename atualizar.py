@@ -254,6 +254,13 @@ def _somar_categorias(deps) -> dict:
     return tot
 
 
+def atualizar_fator(arq: Path, r: dict, fator: float, referencia) -> None:
+    """O IPCA muda todo mês: sem isto, ano fechado ficava na inflação do dia em que foi coletado (0,36% a menos em 12/2026)."""
+    if r.get("fator_ipca") != fator and referencia:
+        r["fator_ipca"], r["ipca_referencia"] = fator, referencia
+        gravar(arq, r)
+
+
 def montar_historicos(ipca_info: dict):
     """historico.json (Câmara inteira, por ano) e deputados/ID.json
     (trajetória de cada deputado), a partir de todos os resumos gravados."""
@@ -266,6 +273,7 @@ def montar_historicos(ipca_info: dict):
         if not deps:
             continue
         f = fatores.get(ano, 1.0)
+        atualizar_fator(SAIDA / str(ano) / "resumo.json", r, f, ipca_info.get("referencia"))
         meses_dep = sum(d["meses"] for d in deps) or 1
         tot = {c: round(sum(d["custos"].get(c, 0) for d in deps), 2) for c in comp}
         mensais = sorted(d["custo_mensal_medio"] for d in deps if d["meses"])
