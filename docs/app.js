@@ -63,6 +63,11 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     sel: [], ordem: "custo_mandato", asc: false, limite: 50, limitePrev: 15, limiteForn: 50, limitePt: 30,
     tipoPt: "", pag: "inicio", graficos: {}, cache: {}, deps: [], nomes: {} };
   const corrigir = () => $("#f-ipca").checked;
+  // Erro na fonte: a Câmara publica cada nota deste deputado duas vezes (mesmo número interno, tudo igual).
+  // {id: {ano: [cota publicada, cota contando cada nota uma vez]}}. Se a Câmara corrigir o arquivo, o valor muda e o aviso some sozinho.
+  const NOTAS_EM_DOBRO = { 160634: { 2011: [198170, 101992], 2012: [37630, 18885], 2013: [923620, 492830], 2014: [1023343, 567156], 2015: [86706, 44416] } };
+  const avisoDobro = (d, ano, RR) => { const x = NOTAS_EM_DOBRO[d.id]?.[ano]; if (!x || Math.abs((d.custos.cota_parlamentar || 0) - x[0]) > 5) return "";
+    return `<p class="aviso" style="margin:10px 0"><b>Este valor pode estar em dobro.</b> No arquivo oficial da Câmara, todas as notas da cota deste deputado em ${ano}, menos as de telefone e correio, aparecem duas vezes, com o mesmo número de registro, data, fornecedor e valor. Contando cada nota uma vez só, a cota seria de cerca de <b>${brl(RR(x[1]))}</b>, e não ${brl(RR(x[0]))}. Mantemos o número publicado pela Câmara, que é o mesmo da página oficial, mas ele não deve ser usado para dizer que o deputado gastou mais que os outros.</p>`; };
   const ehTotal = (r = E.resumo) => !!r?.total;
   const rotuloAno = (r = E.resumo) => (ehTotal(r) ? `${r.anos[0]}–${r.anos[r.anos.length - 1]}` : String(r?.ano ?? ""));
   const fator = (r = E.resumo) => (corrigir() ? (r?.fator_ipca || 1) : 1);
@@ -1897,6 +1902,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
         <div class="sub">Custo do mandato em ${ano}${F > 1.0005 ? " (valores de hoje)" : ""}</div>
         <div class="d-total">${brl(RR(d.custo_mandato), 2)}</div>
         <div class="sub">${brl(RR(d.custo_mensal_medio))} por mês, em média${d.cota_uso != null ? ` · usou ${nf(d.cota_uso * 100)}% da cota disponível` : ""}</div>
+        ${avisoDobro(d, ano, RR)}
         <div class="pecas">${pecas}</div>
         <div class="percentis">${pcts.filter((x) => x[1] != null).map(([r, v]) => `<div><b>${v >= 50 ? "mais caro" : "mais barato"} que ${v >= 50 ? v : 100 - v}%</b>dos deputados ${r}</div>`).join("")}</div>
         ${p?.ativo ? `<div class="caixa-prev">Deve gastar mais <b>${brl(RR(p.restante))}</b> até dezembro (provavelmente entre ${compacto(RR(p.min))} e ${compacto(RR(p.max))}), fechando ${ano} em cerca de <b>${compacto(RR(p.total_ano))}</b>.</div>` : ""}
