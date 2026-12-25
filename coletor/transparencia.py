@@ -28,6 +28,7 @@ def ler_emendas_csv(conteudo: bytes) -> pd.DataFrame:
         "ano": _col(df, "ano da emenda"),
         "tipo": _col(df, "tipo de emenda"),
         "autor": _col(df, "nome do autor"),
+        "autor_cod": _col(df, "codigo do autor"),
         "municipio": None,
         "uf": None,
         "funcao": _col(df, "nome funcao"),
@@ -49,6 +50,7 @@ def ler_emendas_csv(conteudo: bytes) -> pd.DataFrame:
         "tipo": df[c["tipo"]].fillna("") if c["tipo"] else "",
         "autor": df[c["autor"]].fillna(""),
         "autor_norm": df[c["autor"]].fillna("").map(normalizar_nome),
+        "autor_cod": df[c["autor_cod"]].fillna("") if c["autor_cod"] else "",
         "municipio": df[c["municipio"]].fillna("") if c["municipio"] else "",
         "uf": df[c["uf"]].fillna("") if c["uf"] else "",
         "localidade": df[c["localidade"]].fillna("") if c["localidade"] else "",
@@ -66,6 +68,22 @@ def baixar_emendas() -> pd.DataFrame:
     return ler_emendas_csv(z.read(nome))
 
 
+UF_NOME = {"AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal", "ES": "Espírito Santo", "GO": "Goiás",
+           "MA": "Maranhão", "MG": "Minas Gerais", "MS": "Mato Grosso do Sul", "MT": "Mato Grosso", "PA": "Pará", "PB": "Paraíba", "PE": "Pernambuco", "PI": "Piauí",
+           "PR": "Paraná", "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RO": "Rondônia", "RR": "Roraima", "RS": "Rio Grande do Sul", "SC": "Santa Catarina",
+           "SE": "Sergipe", "SP": "São Paulo", "TO": "Tocantins"}
+
+
+def so_do_deputado(g: pd.DataFrame, uf: str) -> pd.DataFrame:
+    """Mesmo nome com dois códigos de autor no mesmo ano: ou é a mesma pessoa que trocou de Casa, ou é homônimo.
+    Se só um dos códigos manda dinheiro para o estado do deputado, fica com ele (em 2019, Pedro Chaves de GO recebia também as emendas
+    do senador Pedro Chaves, de MS)."""
+    if "autor_cod" not in g or g["autor_cod"].nunique() < 2 or not uf:
+        return g
+    do_estado = set(g.loc[g["uf"].map(normalizar_nome) == uf, "autor_cod"])
+    return g[g["autor_cod"].isin(do_estado)] if do_estado else g
+
+
 def resumir_emendas(df: pd.DataFrame, ano: int, deputados: list[dict]) -> dict[int, dict]:
     """Casa autor da emenda com o deputado por nome parlamentar, nome
     eleitoral ou nome civil (normalizados). Nomes ambíguos são descartados."""
@@ -79,8 +97,10 @@ def resumir_emendas(df: pd.DataFrame, ano: int, deputados: list[dict]) -> dict[i
     unicos = {k: next(iter(v)) for k, v in chave_para_id.items() if len(v) == 1}
 
     df = df.assign(dep_id=df["autor_norm"].map(unicos)).dropna(subset=["dep_id"])
+    ufs = {d["id"]: normalizar_nome(UF_NOME.get(d.get("uf"), "")) for d in deputados}
     res = {}
     for dep_id, g in df.groupby("dep_id"):
+        g = so_do_deputado(g, ufs.get(dep_id, ""))
         local = g["municipio"].where(g["municipio"] != "", g["localidade"])
         g = g.assign(destino=(local + "/" + g["uf"]).str.strip("/"))
         dest = g.groupby("destino")[["empenhado", "pago"]].sum() \
