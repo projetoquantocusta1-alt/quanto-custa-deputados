@@ -7,8 +7,10 @@
   Só a página principal é lida — as subpáginas são vetadas pelo robots.txt.
 """
 import io
+import logging
 import re
 import unicodedata
+from pathlib import Path
 
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -16,6 +18,8 @@ from bs4 import BeautifulSoup
 import config
 from coletor import http
 from coletor.privacidade import mascarar_cpf_no_texto
+
+log = logging.getLogger("camara")
 
 MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN",
          "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
@@ -201,6 +205,8 @@ def ler_ceap_csv(conteudo: bytes) -> pd.DataFrame:
         "trecho": _col_txt(df, "txtTrecho"),
         "ide": _col_txt(df, "ideDocumento"),
         "cpf_dep": _col_txt(df, "cpf"),
+        # comprada direto pela Câmara (não é reembolso)
+        "direta": df["txtDescricao"].fillna("").str.upper().str.contains("SIGEPA", regex=False),
     })
     if "vlrDocumento" in df.columns:
         out["valor"] = corrigir_sinal(df["txtDescricao"], df["vlrDocumento"].map(br_para_float), out["valor"])
@@ -227,7 +233,33 @@ def chaves_deputados(df: pd.DataFrame) -> dict[int, dict]:
 def baixar_ceap(ano: int) -> pd.DataFrame:
     z = http.baixar_zip(config.CEAP_ZIP.format(ano=ano))
     nome = next(n for n in z.namelist() if n.lower().endswith(".csv"))
-    return ler_ceap_csv(z.read(nome))
+    return completar_passagens(ler_ceap_csv(z.read(nome)), PASSAGENS / f"passagens_{ano}.csv.gz")
+
+
+PASSAGENS = Path(__file__).resolve().parents[1] / "dados_brutos"
+
+
+def completar_passagens(df: pd.DataFrame, arq: Path) -> pd.DataFrame:
+    """Em muitos dias a Câmara publica o arquivo anual SEM as passagens aéreas compradas direto por ela (SIGEPA): em
+    24/12/2026 sumiram R$ 40 milhões, que voltaram no dia seguinte. O total de cada deputado continua certo (vem da
+    página oficial), mas o gasto aparecia como "sem nota". Por isso guardamos as passagens do último arquivo completo
+    e as usamos quando faltarem. O arquivo guardado só é trocado quando há pelo menos 1.000 passagens novas."""
+    tem = df[df["direta"]]
+    velho = pd.read_csv(arq, dtype=str, keep_default_na=False) if arq.exists() else None
+    if velho is not None and len(tem) < 0.9 * len(velho):
+        velho = velho[~velho["ide"].isin(set(tem["ide"]) - {""})]
+        for c in ("id", "mes"):
+            velho[c] = pd.to_numeric(velho[c]).astype(df[c].dtype)
+        for c in ("valor", "glosa"):
+            velho[c] = pd.to_numeric(velho[c])
+        velho["data"] = pd.to_datetime(velho["data"], errors="coerce")
+        velho["direta"], velho["cpf_dep"] = True, ""
+        log.warning("%s: arquivo da Câmara veio sem %d passagens; usadas as do último arquivo completo", arq.name, len(velho))
+        return pd.concat([df, velho[df.columns]], ignore_index=True)
+    if len(tem) and (velho is None or len(tem) >= len(velho) + 1000):
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        tem.drop(columns=["cpf_dep", "direta"]).to_csv(arq, index=False, compression={"method": "gzip", "mtime": 0})
+    return df
 
 
 def doc_publico(c: str) -> str:
