@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-24",
+ "gerado_em": "2026-12-25",
  "ok": true,
  "n_vermelho": 0,
- "n_amarelo": 4,
+ "n_amarelo": 3,
  "vermelho": [],
  "amarelo": [
   {
@@ -13,22 +13,17 @@
   {
    "ano": "todos",
    "quem": "sem nota no arquivo aberto",
-   "o_que": "1292 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
+   "o_que": "839 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
   },
   {
    "ano": "todos",
    "quem": "cota líquida negativa",
    "o_que": "10 ficha(s) com cota negativa — devoluções superaram os gastos (quase sempre mandato de 1 mês)"
-  },
-  {
-   "ano": 2026,
-   "quem": "ano corrente",
-   "o_que": "1 ficha(s) com o total oficial já publicado e o detalhamento ainda a caminho"
   }
  ],
  "conferidos": {
   "anos": 18,
-  "deputado_ano": 11031,
+  "deputado_ano": 11033,
   "arquivos_notas": 11030
  }
 }
