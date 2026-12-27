@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-26",
+ "gerado_em": "2026-12-27",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 3,
@@ -8,7 +8,7 @@
   {
    "ano": "todos",
    "quem": "estornos",
-   "o_que": "208102 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais"
+   "o_que": "217236 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais"
   },
   {
    "ano": "todos",
@@ -24,6 +24,6 @@
  "conferidos": {
   "anos": 18,
   "deputado_ano": 11033,
-  "arquivos_notas": 11030
+  "arquivos_notas": 11033
  }
 }
