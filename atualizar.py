@@ -142,6 +142,12 @@ def deputados_do_ano(deps, ano, ceap_df, hoje) -> list[dict]:
 
 
 # -------------------------------------------------------------------- perfis
+def pagina_congelada(ano: int, hoje: date) -> bool:
+    """Só anos com mais de 2 de idade usam a página guardada. Nos 2 anteriores a Câmara ainda corrige os totais: reler as
+    notas e reaproveitar o total antigo fazia a diferença aparecer como "sem nota" (28/12/2026)."""
+    return ano < hoje.year - 2
+
+
 def coletar_perfis(deps, ano, reaproveitar: bool) -> dict:
     cache_p = BRUTOS / f"perfis_{ano}.json"
     cache = {int(k): v for k, v in ler(cache_p, {}).items()}
@@ -525,7 +531,7 @@ def main(argv=None):
 
         perfis = {}
         if not args.sem_perfis:
-            perfis = coletar_perfis(deps_ano, ano, reaproveitar=ano < hoje.year)
+            perfis = coletar_perfis(deps_ano, ano, reaproveitar=pagina_congelada(ano, hoje))
             status[f"perfis_{ano}"] = f"ok ({len(perfis)}/{len(deps_ano)})"
 
         emendas = transparencia.resumir_emendas(emendas_df, ano, deps) if emendas_df is not None else {}

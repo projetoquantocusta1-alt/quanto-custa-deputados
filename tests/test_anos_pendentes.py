@@ -14,3 +14,8 @@ def test_domingo_rele_os_dois_anos_anteriores():
 def test_dia_comum_so_o_ano_corrente_e_no_comeco_do_ano_o_anterior():
     assert 2025 not in atualizar.anos_pendentes(date(2026, 12, 28))
     assert atualizar.anos_pendentes(date(2027, 2, 2))[:2] == [2027, 2026]
+
+
+def test_total_dos_dois_anos_anteriores_e_lido_de_novo_na_pagina():
+    h = date(2026, 12, 28)
+    assert [atualizar.pagina_congelada(a, h) for a in (2026, 2025, 2024, 2023)] == [False, False, False, True]
