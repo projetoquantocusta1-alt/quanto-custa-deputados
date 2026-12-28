@@ -168,6 +168,11 @@ def coletar_perfis(deps, ano, reaproveitar: bool) -> dict:
     return cache
 
 
+def ano_novo_vazio(ano: int, hoje: date, com_gasto: int) -> bool:
+    """Em janeiro quase nenhum deputado tem gasto publicado: o site abriria num ano praticamente vazio."""
+    return ano == hoje.year and com_gasto < 250
+
+
 def tem_atividade(perfil, ceap) -> bool:
     if ceap and ceap.get("total", 0) > 0:
         return True
@@ -570,6 +575,10 @@ def main(argv=None):
                 "emendas": e,
                 "fonte_perfil": config.PERFIL_DEPUTADO.format(id=d["id"], ano=ano),
             }
+        if ano_novo_vazio(ano, hoje, len(linhas)):
+            log.warning("%s: só %d deputados com gasto publicado; o ano entra no site quando houver mais dados.", ano, len(linhas))
+            status[f"ano_{ano}"] = "aguardando dados"
+            continue
         prev_camara = None
         if md < 12:
             fechados = [ler(SAIDA / str(a) / "resumo.json") for a in anos_com_dados()
