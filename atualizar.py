@@ -57,7 +57,10 @@ def anos_pendentes(hoje: date) -> list[int]:
               or (a >= config.PRESENCA_DESDE and not (SAIDA / str(a) / "presenca.json").exists())]
     # o ano corrente sempre entra; de janeiro a março, também o anterior
     # (notas de dezembro continuam chegando); os atrasados, do mais recente ao mais antigo
-    fixos = [hoje.year] + ([hoje.year - 1] if hoje.month <= 3 else [])
+    # aos domingos, os dois anos anteriores: a Câmara corrige o ano passado o ano todo (em 28/12/2026, 169 deputados
+    # de 2025 tinham lançamentos de outubro a dezembro mudados depois da nossa leitura)
+    domingo = hoje.weekday() == 6
+    fixos = [hoje.year] + ([hoje.year - 1] if hoje.month <= 3 or domingo else []) + ([hoje.year - 2] if domingo else [])
     return fixos + sorted((a for a in faltam if a not in fixos), reverse=True)
 
 
