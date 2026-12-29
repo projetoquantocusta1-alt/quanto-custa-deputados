@@ -37,21 +37,12 @@ GitHub Actions (todo dia 05:17)  →  atualizar.py  →  docs/dados/*.json  → 
 As subpáginas do deputado (remuneração, verba-gabinete) são vetadas pelo
 `robots.txt` da Câmara, por isso o robô lê só a página principal.
 
-## Colocar no ar (uma vez só, ~10 min)
+## No ar
 
-1. Crie um repositório público no GitHub chamado `quanto-custa-um-deputado`
-   e suba estes arquivos (pode arrastar a pasta em *Add file → Upload files*).
-2. Em **Settings → Actions → General → Workflow permissions**, marque
-   *Read and write permissions* e salve.
-3. Em **Actions**, abra *Atualizar dados* → **Run workflow**. Na primeira vez,
-   preencha `2023 2024 2025 2026` para baixar a legislatura inteira
-   (leva ~1 h por causa da pausa educada entre requisições).
-4. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`,
-   pasta `/docs`. O site fica em `https://SEU_USUARIO.github.io/quanto-custa-um-deputado/`.
-5. Troque `SEU_USUARIO` em `config.py` (USER_AGENT) pelo seu usuário.
+Site: https://quantocustaum.com/quanto-custa-deputados/ (GitHub Pages, branch `main`, pasta `/docs`).
 
-Depois disso o robô roda sozinho todo dia. Anos fechados ficam em cache
-(`dados_brutos/`), então a rotina diária só reprocessa o ano corrente.
+O robô roda sozinho todo dia. Os anos fechados ficam em cache (`dados_brutos/`), e os dois anos anteriores são relidos aos domingos,
+porque a Câmara corrige dados antigos o ano todo.
 
 ## Rodar no seu computador
 
