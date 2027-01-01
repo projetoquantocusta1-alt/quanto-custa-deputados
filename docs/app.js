@@ -72,18 +72,28 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
   const rotuloAno = (r = E.resumo) => (ehTotal(r) ? `${r.anos[0]}–${r.anos[r.anos.length - 1]}` : String(r?.ano ?? ""));
   const fator = (r = E.resumo) => (corrigir() ? (r?.fator_ipca || 1) : 1);
   const R = (v) => (v || 0) * fator();
-  // Ano que acabou, mas ainda sem todos os dados: falta a verba de gabinete de algum mês, ou ainda chegam notas (até março).
+  // Ano sem todos os dados: falta a verba de gabinete de algum mês, ou (até março) ainda chegam notas do ano que acabou.
   // O aviso some sozinho quando a Câmara publica o que falta.
   const MES_EXT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
-  function faltaNoAno(ano) {
-    const h = (E.historico?.anos || []).find((a) => a.ano === +ano), hoje = new Date();
-    if (!h || h.meses_decorridos < 12 || h.ano < hoje.getFullYear() - 1) return "";
+  const recente = (ano) => +ano >= new Date().getFullYear() - 1;
+  const notasChegando = (ano) => recente(ano) && new Date().getMonth() < 3;
+  function semGabinete(ano) {
+    const h = (E.historico?.anos || []).find((a) => a.ano === +ano);
+    if (!h || h.meses_decorridos < 12) return [];
+    if (h.sem_gabinete) return h.sem_gabinete;
     const r = [E.resumo, E.resumoAtual].find((x) => x && !x.total && x.ano === h.ano);
-    const g = h.sem_gabinete || (r ? MES_EXT.map((_, i) => i + 1).filter((m) => r.deputados.filter((d) => d.mensal?.gabinete?.[m - 1]).length < 50) : []);
-    if (g.length && g[0] > 1 && g[0] + g.length === 13) return `a Câmara só publicou a verba de gabinete até ${MES_EXT[g[0] - 2]}`;
-    if (g.length) return `falta a verba de gabinete de ${g.map((m) => MES_EXT[m - 1]).join(", ")}`;
-    return hoje.getMonth() < 3 ? "notas de dezembro ainda chegando" : "";
+    return r ? MES_EXT.map((_, i) => i + 1).filter((m) => r.deputados.filter((d) => d.mensal?.gabinete?.[m - 1]).length < 50) : [];
   }
+  function faltaNoAno(ano) {
+    const h = (E.historico?.anos || []).find((a) => a.ano === +ano);
+    if (!h || h.meses_decorridos < 12) return "";
+    const g = semGabinete(ano);
+    if (g.length === 12) return "";   // 2009 a 2012: o ano inteiro sem a verba, com aviso próprio
+    if (recente(ano) && g.length && g[0] > 1 && g[0] + g.length === 13) return `a Câmara só publicou a verba de gabinete até ${MES_EXT[g[0] - 2]}`;
+    if (g.length) return `a Câmara não publicou a verba de gabinete de ${g.map((m) => MES_EXT[m - 1]).join(", ").replace(/, ([^,]*)$/, " e $1")}`;
+    return notasChegando(ano) ? "notas de dezembro ainda chegando" : "";
+  }
+  const fraseFalta = (ano) => `${ano} ${recente(ano) ? "ainda " : ""}está incompleto: ${faltaNoAno(ano)}.`;
   const incompleto = (ano) => (faltaNoAno(ano) ? " (incompleto)" : "");
   const valorDe = (d, k) => (k in d ? d[k] : (d.custos || {})[k]);
   const previsto = (d) => (d.previsao?.ativo ? d.previsao.restante : 0);
@@ -264,7 +274,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const ate = !tot && r.meses_decorridos > 0 && r.meses_decorridos < 12 ? ` até ${MESES[r.meses_decorridos - 1].toLowerCase()}` : tot ? "" : incompleto(r.ano);
     el.innerHTML = k("Custo total dos deputados", brlCurto(total), tot ? "soma de todos os anos, em valores de hoje" : `registrado em ${r.ano}${ate}, em valores de hoje`)
       + k("Custo médio por cadeira", brlCurto(total / 513 / nAnos), tot ? `por ano (513 vagas, média de ${nAnos} anos)` : `em ${r.ano}${ate && incompleto(r.ano) ? ", incompleto" : ate} (513 vagas)`)
-      + k("Cota parlamentar", brlCurto(cota), tot ? "soma de todos os anos" : `usada em ${r.ano}${incompleto(r.ano) ? (new Date().getMonth() < 3 ? " (notas de dezembro ainda chegando)" : "") : ate}`)
+      + k("Cota parlamentar", brlCurto(cota), tot ? "soma de todos os anos" : `usada em ${r.ano}${incompleto(r.ano) ? (notasChegando(r.ano) ? " (notas de dezembro ainda chegando)" : "") : ate}`)
       + k("Parlamentares analisados", D.length.toLocaleString("pt-BR"), "inclui suplentes que assumiram");
     const dl = $("#i-busca-lista");
     if (dl && !dl.options.length) dl.innerHTML = D.map((d) => `<option value="${esc(d.nome)}">${esc(d.partido)} · ${esc(d.uf)}</option>`).join("");
@@ -551,13 +561,15 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const md = E.resumo.meses_decorridos;
     const periodo = ehTotal() ? `soma de ${rotuloAno()}${corrigir() ? " · valores de hoje" : " · valores da época"}`
       : md < 12 ? `jan–${MESES[md - 1].toLowerCase()}/${E.resumo.ano}` : incompleto(E.resumo.ano) ? `${E.resumo.ano}${incompleto(E.resumo.ano)}` : `${E.resumo.ano} completo`;
-    const comparavel = md === 12 && E.resumoAnt && !incompleto(E.resumo.ano);   // ano com dado faltando não se compara com ano cheio
+    const cheios = md === 12 && E.resumoAnt && !notasChegando(E.resumo.ano);
+    // ano com dado faltando não se compara com ano cheio (a cota não depende da verba de gabinete)
+    const comparavel = cheios && !incompleto(E.resumo.ano) && !incompleto(E.resumo.ano - 1);
     kpis($("#kpis"), [
       ["Custo dos mandatos", compacto(R(total)), periodo, css("--c-salario"), comparavel ? variacao((x) => soma(x.map((d) => d.custo_mandato))) : null],
       ["Por deputado, por mês", brl(R(total / mesesDep)), "média do período", css("--c-gabinete"),
         comparavel ? variacao((x) => soma(x.map((d) => d.custo_mandato)) / (soma(x.map((d) => d.meses)) || 1)) : null],
       [T("ceap", "Cota parlamentar"), compacto(R(soma(deps.map((d) => d.custos.cota_parlamentar)))), ehTotal() ? "reembolsos de todos os anos" : "reembolsos do ano", css("--c-cota"),
-        comparavel ? variacao((x) => soma(x.map((d) => d.custos.cota_parlamentar))) : null],
+        cheios ? variacao((x) => soma(x.map((d) => d.custos.cota_parlamentar))) : null],
       ["Deputados", nf(deps.length), `com gastos no período (inclui ${T("suplente", "suplentes")})`, css("--c-ajuda")],
       ["Maior custo", maior ? compacto(R(maior.custo_mandato)) : "—", maior ? `${esc(maior.nome)} (${esc(maior.partido || "")}-${esc(maior.uf || "")})` : "", css("--danger")],
       [T("emenda", "Emendas") + " " + T("empenhado", "empenhadas"), compacto(R(soma(deps.map((d) => d.emendas_empenhado)))), "fora do custo do mandato", css("--c-emenda")],
@@ -1612,7 +1624,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     }
     if (!aberto) {
       const at = E.resumoAtual?.ano;
-      $("#prev-fechado").innerHTML = `As previsões valem para o ano em andamento. ${ehTotal(r) ? "Você está vendo a soma de todos os anos." : incompleto(r.ano) ? `${r.ano} já acabou, mas ainda está incompleto: ${faltaNoAno(r.ano)}.` : r.ano + " já está fechado."}${at && at !== r.ano ? `<br><br><button class="btn-sec" id="ir-atual">Ver previsões de ${at}</button>` : ""}`;
+      $("#prev-fechado").innerHTML = `As previsões valem para o ano em andamento. ${ehTotal(r) ? "Você está vendo a soma de todos os anos." : incompleto(r.ano) && recente(r.ano) ? `${r.ano} já acabou, mas ainda está incompleto: ${faltaNoAno(r.ano)}.` : r.ano + " já está fechado."}${at && at !== r.ano ? `<br><br><button class="btn-sec" id="ir-atual">Ver previsões de ${at}</button>` : ""}`;
       return;
     }
     const deps = filtrados(), F = fator();
@@ -1927,7 +1939,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
         <div class="pecas">${pecas}</div>
         <div class="percentis">${pcts.filter((x) => x[1] != null).map(([r, v]) => `<div><b>${v >= 50 ? "mais caro" : "mais barato"} que ${v >= 50 ? v : 100 - v}%</b>dos deputados ${r}</div>`).join("")}</div>
         ${p?.ativo ? `<div class="caixa-prev">Deve gastar mais <b>${brl(RR(p.restante))}</b> até dezembro (provavelmente entre ${compacto(RR(p.min))} e ${compacto(RR(p.max))}), fechando ${ano} em cerca de <b>${compacto(RR(p.total_ano))}</b>.</div>` : ""}
-        ${faltaNoAno(ano) ? `<p class="aviso" style="margin:10px 0">${ano} ainda está incompleto: ${faltaNoAno(ano)}.${faltaNoAno(ano).includes("gabinete") ? " O total e a média por mês estão menores do que o real." : ""}</p>` : ""}
+        ${faltaNoAno(ano) && (!faltaNoAno(ano).includes("gabinete") || semGabinete(ano).some((m) => mensal(d).fixo[m - 1])) ? `<p class="aviso" style="margin:10px 0">${fraseFalta(ano)}${faltaNoAno(ano).includes("gabinete") ? " O total e a média por mês estão menores do que o real." : ""}</p>` : ""}
         ${f.sem_verba_gabinete ? `<p class="aviso" style="margin:10px 0">A Câmara não informa a verba de gabinete deste deputado em ${ano}; o total está subestimado.</p>` : ""}
         ${pts.length ? `<h3 class="d-sec">Pontos de atenção em ${ano}</h3><ol class="cartoes">${pts.map((x) => `<li style="--c:${TIPOS[x.tipo]?.[1] || "#999"}"><span class="tag">${TIPOS[x.tipo]?.[0] || x.tipo}</span><p>${esc(x.texto)}</p></li>`).join("")}</ol>
           <p class="sub">Padrões estatísticos, não acusação. Confira as notas na página oficial.</p>` : ""}
@@ -2034,7 +2046,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const mostrar = h && h.cobertura_verba_gabinete < 0.9 && !["inicio", "metodo"].includes(E.pag);
     const falta = ["inicio", "metodo", "novas", "historico", "previsoes"].includes(E.pag) ? "" : faltaNoAno(E.resumo.ano);
     el.hidden = !mostrar && !falta;
-    if (falta) el.textContent = `${E.resumo.ano} ainda está incompleto: ${falta}.${falta.includes("gabinete") ? " Os custos e as médias de quem aparece aqui estão menores do que o real." : ""}`;
+    if (falta) el.textContent = `${fraseFalta(E.resumo.ano)}${falta.includes("gabinete") ? " Os custos e as médias de quem aparece aqui estão menores do que o real." : ""}`;
     if (mostrar) el.textContent = `Atenção: em ${E.resumo.ano}, a Câmara só informa a verba de gabinete de ${Math.round(h.cobertura_verba_gabinete * 100)}% dos deputados. Para os demais, o custo aparece sem essa parte e fica subestimado.`;
   }
   function atualizar() {
