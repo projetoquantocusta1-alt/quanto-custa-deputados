@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="tema.css?v=19">
 <link rel="stylesheet" href="marca/tokens.css?v=1">
 <link rel="stylesheet" href="marca/marca.css?v=1">
@@ -107,12 +107,12 @@
         <p class="extenso" id="imp-total-ext"></p>
         <p class="destaque-nota">em valores de hoje, <b>corrigidos pela inflação (<span class="termo" tabindex="0" data-t="ipca">IPCA</span>)</b> · salário, ajudas, auxílio-moradia, <span class="termo" tabindex="0" data-t="ceap">cota parlamentar</span> e <span class="termo" tabindex="0" data-t="gabinete">verba de gabinete</span></p>
         <div class="contador-linha" aria-live="off">
-          <div><span id="imp-rot">Só neste ano</span><b id="imp-valor">R$ 0,00</b><small class="extenso" id="imp-valor-ext"></small></div>
+          <div><span id="imp-rot">Só neste ano</span><b id="imp-valor">R$ 0,00</b><small class="extenso" id="imp-valor-ext"></small><small id="imp-falta" hidden></small></div>
           <div><span>por segundo</span><b id="imp-seg">—</b></div>
           <div><span>por dia</span><b id="imp-dia">—</b></div>
           <div><span>previsão para o ano</span><b id="imp-prev">—</b></div>
         </div>
-        <p class="imp-nota">O valor do ano avança em tempo real, no ritmo de gastos registrado (estimativa). De 2009 a 2012 a Câmara não publica a verba de gabinete de cada deputado: esses anos entram sem ela, e o total é um piso.</p>
+        <p class="imp-nota"><span id="imp-ritmo"></span> De 2009 a 2012 a Câmara não publica a verba de gabinete de cada deputado: esses anos entram sem ela, e o total é um piso.</p>
       </div>
 
       <div class="kpis" id="i-kpis"></div>
@@ -499,7 +499,7 @@
 <script src="vendor/mapa-brasil.js"></script>
 <script src="textos.js?v=15"></script>
 <script src="referencias.js?v=14"></script>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 <script src="doacao.js?v=2" defer></script>
 <!-- contador de visitas sem cookies e sem dados pessoais (GoatCounter) -->
 <script data-goatcounter="https://quantocustaum.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -275,6 +275,11 @@ def atualizar_fator(arq: Path, r: dict, fator: float, referencia) -> None:
         gravar(arq, r)
 
 
+def meses_sem_gabinete(deps: list[dict], meses: int) -> list[int]:
+    """Meses em que a Câmara ainda não publicou a verba de gabinete (quase nenhum deputado com valor)."""
+    return [m + 1 for m in range(meses) if sum(1 for d in deps if ((d.get("mensal") or {}).get("gabinete") or [0] * 12)[m]) < 50]
+
+
 def montar_historicos(ipca_info: dict):
     """historico.json (Câmara inteira, por ano) e deputados/ID.json
     (trajetória de cada deputado), a partir de todos os resumos gravados."""
@@ -306,6 +311,7 @@ def montar_historicos(ipca_info: dict):
             "emendas_empenhado": round(sum(d.get("emendas_empenhado", 0) for d in deps), 2),
             "fator_ipca": f,
             "cobertura_verba_gabinete": round(cobertura_gab, 3),
+            "sem_gabinete": meses_sem_gabinete(deps, r["meses_decorridos"]),
             "mensal": [round(sum((d.get("mensal") or {}).get(k, [0] * 12)[i] for d in deps for k in ("fixo", "cota", "gabinete")))
                        for i in range(12)],
             "categorias": {k: round(v) for k, v in sorted(

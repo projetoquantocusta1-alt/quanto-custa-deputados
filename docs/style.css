@@ -475,3 +475,9 @@ tfoot .linha-total td { border-top: 2px solid var(--line-2); background: var(--p
 /* caixas de escolha e busca nunca mais largas que a tela (opções com nomes longos estouravam no celular) */
 select, input { max-width: 100%; }
 .filtros-tabela select, .filtros-tabela input { min-width: 0; }
+
+/* ano que acabou: o contador para, e sobra só o valor já publicado */
+.contador-linha.parado { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.contador-linha.parado div { text-align: center; }
+#imp-falta { display: block; font-size: 12px; margin-top: 4px; color: #8a5a10; font-weight: 600; }
+#imp-falta[hidden] { display: none; }

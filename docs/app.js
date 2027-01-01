@@ -72,6 +72,19 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
   const rotuloAno = (r = E.resumo) => (ehTotal(r) ? `${r.anos[0]}–${r.anos[r.anos.length - 1]}` : String(r?.ano ?? ""));
   const fator = (r = E.resumo) => (corrigir() ? (r?.fator_ipca || 1) : 1);
   const R = (v) => (v || 0) * fator();
+  // Ano que acabou, mas ainda sem todos os dados: falta a verba de gabinete de algum mês, ou ainda chegam notas (até março).
+  // O aviso some sozinho quando a Câmara publica o que falta.
+  const MES_EXT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function faltaNoAno(ano) {
+    const h = (E.historico?.anos || []).find((a) => a.ano === +ano), hoje = new Date();
+    if (!h || h.meses_decorridos < 12 || h.ano < hoje.getFullYear() - 1) return "";
+    const r = [E.resumo, E.resumoAtual].find((x) => x && !x.total && x.ano === h.ano);
+    const g = h.sem_gabinete || (r ? MES_EXT.map((_, i) => i + 1).filter((m) => r.deputados.filter((d) => d.mensal?.gabinete?.[m - 1]).length < 50) : []);
+    if (g.length && g[0] > 1 && g[0] + g.length === 13) return `a Câmara só publicou a verba de gabinete até ${MES_EXT[g[0] - 2]}`;
+    if (g.length) return `falta a verba de gabinete de ${g.map((m) => MES_EXT[m - 1]).join(", ")}`;
+    return hoje.getMonth() < 3 ? "notas de dezembro ainda chegando" : "";
+  }
+  const incompleto = (ano) => (faltaNoAno(ano) ? " (incompleto)" : "");
   const valorDe = (d, k) => (k in d ? d[k] : (d.custos || {})[k]);
   const previsto = (d) => (d.previsao?.ativo ? d.previsao.restante : 0);
   const mensal = (d) => d.mensal || { fixo: Array(12).fill(0), cota: Array(12).fill(0), gabinete: Array(12).fill(0) };
@@ -193,13 +206,20 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     $("#imp-seg").textContent = porSeg ? brl(porSeg * FI, 2) : "—";
     $("#imp-dia").textContent = porSeg ? compacto(porSeg * 86400 * FI) : "—";
     $("#imp-prev").textContent = compacto(teto * FI);
+    // contador parado (o ano acabou): sem ritmo nem previsão, e diz o que ainda falta
+    ["#imp-seg", "#imp-dia", "#imp-prev"].forEach((s) => ($(s).parentElement.hidden = !porSeg));
+    $("#imp-seg").closest(".contador-linha").classList.toggle("parado", !porSeg);
+    const falta = faltaNoAno(r.ano);
+    $("#imp-falta").hidden = !falta; $("#imp-falta").textContent = falta ? `Incompleto: ${falta}` : "";
+    $("#imp-ritmo").textContent = porSeg ? "O valor do ano avança em tempo real, no ritmo de gastos registrado (estimativa)."
+      : `O valor de ${r.ano} é o que já foi publicado${falta ? " e muda quando a Câmara publica o que falta" : ""}.`;
     cancelAnimationFrame(tick);
     const passo = () => {
       const v = Math.min(teto, ja + Math.max(0, (Date.now() - ini) / 1000) * porSeg);
       $("#imp-valor").textContent = brl(v * FI, 2);
       $("#imp-total").textContent = brl(totalAnt + v * (r.fator_ipca || 1), 0);
       $("#imp-total-ext").textContent = porExtenso(totalAnt + v * (r.fator_ipca || 1));
-      $("#imp-valor-ext").textContent = porExtenso(v);
+      $("#imp-valor-ext").textContent = porExtenso(v * FI);
       if (E.pag === "inicio") tick = requestAnimationFrame(passo);
     };
     passo();
@@ -241,10 +261,10 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const cota = D.reduce((s, d) => s + (d.custos?.cota_parlamentar || 0), 0) * F;
     const k = (rot, v, o) => `<div class="kpi"><div class="rot">${rot}</div><div class="val num">${v}</div><div class="obs">${o}</div></div>`;
     const tot = ehTotal(r), nAnos = tot ? Math.max(1, (E.historico?.anos || []).filter((a) => a.deputados > 0).length) : 1;
-    const ate = !tot && r.meses_decorridos > 0 && r.meses_decorridos < 12 ? ` até ${MESES[r.meses_decorridos - 1].toLowerCase()}` : "";
+    const ate = !tot && r.meses_decorridos > 0 && r.meses_decorridos < 12 ? ` até ${MESES[r.meses_decorridos - 1].toLowerCase()}` : tot ? "" : incompleto(r.ano);
     el.innerHTML = k("Custo total dos deputados", brlCurto(total), tot ? "soma de todos os anos, em valores de hoje" : `registrado em ${r.ano}${ate}, em valores de hoje`)
-      + k("Custo médio por cadeira", brlCurto(total / 513 / nAnos), tot ? `por ano (513 vagas, média de ${nAnos} anos)` : `em ${r.ano}${ate} (513 vagas)`)
-      + k("Cota parlamentar", brlCurto(cota), tot ? "soma de todos os anos" : `usada em ${r.ano}${ate}`)
+      + k("Custo médio por cadeira", brlCurto(total / 513 / nAnos), tot ? `por ano (513 vagas, média de ${nAnos} anos)` : `em ${r.ano}${ate && incompleto(r.ano) ? ", incompleto" : ate} (513 vagas)`)
+      + k("Cota parlamentar", brlCurto(cota), tot ? "soma de todos os anos" : `usada em ${r.ano}${incompleto(r.ano) ? (new Date().getMonth() < 3 ? " (notas de dezembro ainda chegando)" : "") : ate}`)
       + k("Parlamentares analisados", D.length.toLocaleString("pt-BR"), "inclui suplentes que assumiram");
     const dl = $("#i-busca-lista");
     if (dl && !dl.options.length) dl.innerHTML = D.map((d) => `<option value="${esc(d.nome)}">${esc(d.partido)} · ${esc(d.uf)}</option>`).join("");
@@ -277,7 +297,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const pos = ordem.findIndex((x) => x[0] === uf) + 1;
     const total = soma(deps.map((d) => d.custo_mandato)), meses = soma(deps.map((d) => d.meses)) || 1;
     const top = deps.slice().sort((a, b) => b.custo_mandato - a.custo_mandato).slice(0, 5);
-    $("#i-uf-tit").textContent = `${uf} em ${r.ano}${r.meses_decorridos < 12 ? " (até " + MESES[r.meses_decorridos - 1].toLowerCase() + ")" : ""}`;
+    $("#i-uf-tit").textContent = `${uf} em ${r.ano}${r.meses_decorridos < 12 ? " (até " + MESES[r.meses_decorridos - 1].toLowerCase() + ")" : incompleto(r.ano)}`;
     $("#i-uf-corpo").innerHTML = `<div class="uf-num">
         <div><span>Deputados com gastos</span><b>${deps.length}</b></div>
         <div><span>Custo total (valores de hoje)</span><b>${compacto(total * F)}</b></div>
@@ -422,7 +442,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
         y += hb + (story ? 80 : 62);
       }
       // valor
-      ctx.fillStyle = "#605e5c"; ctx.font = "600 30px 'IBM Plex Sans', sans-serif"; ctx.fillText("Custou aos cofres públicos", 60, y);
+      ctx.fillStyle = "#605e5c"; ctx.font = "600 30px 'IBM Plex Sans', sans-serif"; ctx.fillText(`Custou aos cofres públicos${tot ? "" : incompleto(ano)}`, 60, y);
       y += story ? 110 : 96; ctx.fillStyle = "#c4161c"; textoAjustado(ctx, brl(d.custo_mandato * F), W - 120, story ? 120 : 104); ctx.fillText(brl(d.custo_mandato * F), 60, y);
       const ext = porExtenso(d.custo_mandato * F);
       if (ext) { y += story ? 50 : 42; ctx.fillStyle = "#c4161c"; ctx.font = `700 ${story ? 34 : 30}px Manrope, sans-serif`; ctx.fillText(ext, 60, y); }
@@ -473,7 +493,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
       let y = story ? 290 : 232;
       const titR = contexto && deps.length === 1 ? "Deputado escolhido" : `Os ${deps.length} deputados mais caros`;
       ctx.fillStyle = "#252423"; textoAjustado(ctx, titR, W - 120, 56); ctx.fillText(titR, 60, y);
-      y += 46; ctx.fillStyle = "#605e5c"; ctx.font = "500 26px 'IBM Plex Sans', sans-serif"; ctx.fillText(`Custo do mandato ${String(ano).includes("–") ? "somado de " + ano : "em " + ano}: salário, auxílios, cota e gabinete`, 60, y);
+      y += 46; ctx.fillStyle = "#605e5c"; ctx.font = "500 26px 'IBM Plex Sans', sans-serif"; ctx.fillText(`Custo do mandato ${String(ano).includes("–") ? "somado de " + ano : "em " + ano + incompleto(ano)}: salário, auxílios, cota e gabinete`, 60, y);
       y += story ? 70 : 42;
       const max = Math.max(...deps.map((d) => d.custo_mandato), 1), passo = story ? 128 : 90;
       const total = rs?.deputados?.length || 0, ft = story ? 96 : 70, x0 = 60 + 76 + ft + 18;
@@ -530,8 +550,8 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const maior = deps.slice().sort((a, b) => b.custo_mandato - a.custo_mandato)[0];
     const md = E.resumo.meses_decorridos;
     const periodo = ehTotal() ? `soma de ${rotuloAno()}${corrigir() ? " · valores de hoje" : " · valores da época"}`
-      : md < 12 ? `jan–${MESES[md - 1].toLowerCase()}/${E.resumo.ano}` : `${E.resumo.ano} completo`;
-    const comparavel = md === 12 && E.resumoAnt;
+      : md < 12 ? `jan–${MESES[md - 1].toLowerCase()}/${E.resumo.ano}` : incompleto(E.resumo.ano) ? `${E.resumo.ano}${incompleto(E.resumo.ano)}` : `${E.resumo.ano} completo`;
+    const comparavel = md === 12 && E.resumoAnt && !incompleto(E.resumo.ano);   // ano com dado faltando não se compara com ano cheio
     kpis($("#kpis"), [
       ["Custo dos mandatos", compacto(R(total)), periodo, css("--c-salario"), comparavel ? variacao((x) => soma(x.map((d) => d.custo_mandato))) : null],
       ["Por deputado, por mês", brl(R(total / mesesDep)), "média do período", css("--c-gabinete"),
@@ -633,7 +653,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const quem = (d) => d ? `${esc(d.nome)} (${esc(d.partido || "")}-${esc(d.uf || "")})` : "";
     kpis($("#dep-kpis"), [
       ["Deputados na lista", nf(n), n < todos ? `de ${nf(todos)} com gastos em ${esc(rotuloAno())}` : `com gastos em ${esc(rotuloAno())}`, css("--c-ajuda")],
-      ["Custo somado", compacto(R(tot)), ehTotal() ? "todos os anos" : E.resumo.meses_decorridos < 12 ? `até ${MESES[E.resumo.meses_decorridos - 1].toLowerCase()}/${E.resumo.ano}` : `em ${E.resumo.ano}`, css("--c-salario")],
+      ["Custo somado", compacto(R(tot)), ehTotal() ? "todos os anos" : E.resumo.meses_decorridos < 12 ? `até ${MESES[E.resumo.meses_decorridos - 1].toLowerCase()}/${E.resumo.ano}` : `em ${E.resumo.ano}${incompleto(E.resumo.ano)}`, css("--c-salario")],
       ["Custo médio por mês", brl(R(tot / meses)), `metade custa até ${brl(R(med))} (mediana)`, css("--c-gabinete")],
       ["Mais caro da lista", caro ? compacto(R(caro.custo_mandato)) : "—", caro ? `${quem(caro)} · ${esc(textoPosicao(caro, todos))}` : "", css("--danger")],
       ["Mais econômico por mês", barato ? brl(R(barato.custo_mensal_medio)) : "—", barato ? quem(barato) + " · com 3 meses ou mais" : "", css("--ok")],
@@ -1592,7 +1612,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     }
     if (!aberto) {
       const at = E.resumoAtual?.ano;
-      $("#prev-fechado").innerHTML = `As previsões valem para o ano em andamento. ${ehTotal(r) ? "Você está vendo a soma de todos os anos." : r.ano + " já está fechado."}${at && at !== r.ano ? `<br><br><button class="btn-sec" id="ir-atual">Ver previsões de ${at}</button>` : ""}`;
+      $("#prev-fechado").innerHTML = `As previsões valem para o ano em andamento. ${ehTotal(r) ? "Você está vendo a soma de todos os anos." : incompleto(r.ano) ? `${r.ano} já acabou, mas ainda está incompleto: ${faltaNoAno(r.ano)}.` : r.ano + " já está fechado."}${at && at !== r.ano ? `<br><br><button class="btn-sec" id="ir-atual">Ver previsões de ${at}</button>` : ""}`;
       return;
     }
     const deps = filtrados(), F = fator();
@@ -1832,7 +1852,8 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const fa = (a) => (c ? a.fator_ipca || 1 : 1);
     $("#hist-dica").textContent = (c ? `em valores de hoje (IPCA até ${E.historico?.ipca_referencia || "—"})` : "em valores da época")
       + (temFiltro() ? " · Câmara inteira: aqui os filtros valem só para a lista de saltos em ano eleitoral" : "");
-    const fechados = anos.filter((a) => a.meses_decorridos === 12);
+    const aberto = (a) => a.meses_decorridos < 12 || !!incompleto(a.ano), fechados = anos.filter((a) => !aberto(a)), semTudo = anos.filter(aberto);
+    if (semTudo.length) $("#hist-dica").textContent += ` · * ${semTudo.map((a) => a.ano).join(", ")}: dados incompletos`;
     const caro = fechados.slice().sort((a, b) => b.custo_mensal_medio_corrigido - a.custo_mensal_medio_corrigido)[0];
     const pri = fechados[0], ult = fechados[fechados.length - 1];
     kpis($("#h-kpis"), [
@@ -1841,7 +1862,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
       [pri && ult ? `De ${pri.ano} a ${ult.ano}` : "Variação", pri && ult ? `${ult.custo_mensal_medio_corrigido >= pri.custo_mensal_medio_corrigido ? "+" : ""}${nf((ult.custo_mensal_medio_corrigido / pri.custo_mensal_medio_corrigido - 1) * 100, 1)}%` : "—",
         "custo por deputado, descontada a inflação", css("--c-gabinete")],
     ]);
-    const rot = anos.map((a) => a.ano + (a.meses_decorridos < 12 ? "*" : ""));
+    const rot = anos.map((a) => a.ano + (aberto(a) ? "*" : ""));
     grafico("g-hist", { type: "bar", data: { labels: rot, datasets: COMP.map(([k, r, cor]) => ({ label: r, backgroundColor: css(cor), data: anos.map((a) => (a.por_componente?.[k] || 0) * fa(a)) })) },
       options: { scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ticks: tickBRL } }, plugins: { tooltip: tipBRL(), legend: legBaixo },
         onClick: (_, el) => { if (el.length) { irAno(anos[el[0].index].ano); irPara("geral"); } } } });
@@ -1865,7 +1886,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
       `<li style="--c:#ccc"><p>Nenhum caso com esses filtros (é preciso ter vários anos coletados).</p></li>`;
     $("#hist-tab").innerHTML = `<thead><tr><th>Ano</th><th class="num">Deputados</th><th class="num">Total (hoje)</th><th class="num">Total (época)</th><th class="num">Médio/mês (hoje)</th>
       <th class="num">Médio/mês (época)</th><th class="num">Emendas</th><th class="num">Gabinete informado</th></tr></thead><tbody>` +
-      anos.slice().reverse().map((a) => `<tr><td>${a.ano}${a.meses_decorridos < 12 ? "*" : ""}</td><td class="num">${a.deputados}</td><td class="num">${compacto(a.total_corrigido)}</td>
+      anos.slice().reverse().map((a) => `<tr><td>${a.ano}${aberto(a) ? "*" : ""}</td><td class="num">${a.deputados}</td><td class="num">${compacto(a.total_corrigido)}</td>
         <td class="num">${compacto(a.total)}</td><td class="num">${brl(a.custo_mensal_medio_corrigido)}</td><td class="num">${brl(a.custo_mensal_medio)}</td>
         <td class="num">${compacto(a.emendas_empenhado)}</td><td class="num">${Math.round((a.cobertura_verba_gabinete ?? 1) * 100)}%</td></tr>`).join("") + `</tbody>`;
   }
@@ -1906,6 +1927,7 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
         <div class="pecas">${pecas}</div>
         <div class="percentis">${pcts.filter((x) => x[1] != null).map(([r, v]) => `<div><b>${v >= 50 ? "mais caro" : "mais barato"} que ${v >= 50 ? v : 100 - v}%</b>dos deputados ${r}</div>`).join("")}</div>
         ${p?.ativo ? `<div class="caixa-prev">Deve gastar mais <b>${brl(RR(p.restante))}</b> até dezembro (provavelmente entre ${compacto(RR(p.min))} e ${compacto(RR(p.max))}), fechando ${ano} em cerca de <b>${compacto(RR(p.total_ano))}</b>.</div>` : ""}
+        ${faltaNoAno(ano) ? `<p class="aviso" style="margin:10px 0">${ano} ainda está incompleto: ${faltaNoAno(ano)}.${faltaNoAno(ano).includes("gabinete") ? " O total e a média por mês estão menores do que o real." : ""}</p>` : ""}
         ${f.sem_verba_gabinete ? `<p class="aviso" style="margin:10px 0">A Câmara não informa a verba de gabinete deste deputado em ${ano}; o total está subestimado.</p>` : ""}
         ${pts.length ? `<h3 class="d-sec">Pontos de atenção em ${ano}</h3><ol class="cartoes">${pts.map((x) => `<li style="--c:${TIPOS[x.tipo]?.[1] || "#999"}"><span class="tag">${TIPOS[x.tipo]?.[0] || x.tipo}</span><p>${esc(x.texto)}</p></li>`).join("")}</ol>
           <p class="sub">Padrões estatísticos, não acusação. Confira as notas na página oficial.</p>` : ""}
@@ -2010,7 +2032,9 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
   function avisos() {
     const h = (E.historico?.anos || []).find((x) => x.ano === E.resumo.ano), el = $("#aviso");
     const mostrar = h && h.cobertura_verba_gabinete < 0.9 && !["inicio", "metodo"].includes(E.pag);
-    el.hidden = !mostrar;
+    const falta = ["inicio", "metodo", "novas", "historico", "previsoes"].includes(E.pag) ? "" : faltaNoAno(E.resumo.ano);
+    el.hidden = !mostrar && !falta;
+    if (falta) el.textContent = `${E.resumo.ano} ainda está incompleto: ${falta}.${falta.includes("gabinete") ? " Os custos e as médias de quem aparece aqui estão menores do que o real." : ""}`;
     if (mostrar) el.textContent = `Atenção: em ${E.resumo.ano}, a Câmara só informa a verba de gabinete de ${Math.round(h.cobertura_verba_gabinete * 100)}% dos deputados. Para os demais, o custo aparece sem essa parte e fica subestimado.`;
   }
   function atualizar() {
