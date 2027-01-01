@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31",
+ "gerado_em": "2027-01-01",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 3,
@@ -8,12 +8,12 @@
   {
    "ano": "todos",
    "quem": "estornos",
-   "o_que": "217254 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais"
+   "o_que": "217515 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais"
   },
   {
    "ano": "todos",
    "quem": "sem nota no arquivo aberto",
-   "o_que": "857 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
+   "o_que": "703 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)"
   },
   {
    "ano": "todos",

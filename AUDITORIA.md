@@ -1,6 +1,6 @@
 # Auditoria automática — Deputados federais
 
-Gerado em: 2026-12-31 (pelo robô, ao fim da coleta)
+Gerado em: 2027-01-01 (pelo robô, ao fim da coleta)
 
 ## Resultado: ✅  TUDO BATE
 
@@ -12,8 +12,8 @@ _Nada. Nenhuma conta deixou de fechar._
 
 ## 🟡 Diferenças esperadas (normais, não são erro)
 
-- **todos · estornos** — 217254 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais
-- **todos · sem nota no arquivo aberto** — 857 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)
+- **todos · estornos** — 217515 nota(s) negativa(s) — devoluções/estornos, normais; já descontadas dos totais
+- **todos · sem nota no arquivo aberto** — 703 ficha(s) em que a Câmara não publicou alguma nota; a diferença vira categoria própria (o total continua o oficial)
 - **todos · cota líquida negativa** — 10 ficha(s) com cota negativa — devoluções superaram os gastos (quase sempre mandato de 1 mês)
 
 ## 🟢 Checagens que passaram
