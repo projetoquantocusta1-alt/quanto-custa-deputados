@@ -1867,12 +1867,17 @@ const porExtenso = (v) => { const a = Math.abs(v || 0);
     const aberto = (a) => a.meses_decorridos < 12 || !!incompleto(a.ano), fechados = anos.filter((a) => !aberto(a)), semTudo = anos.filter(aberto);
     if (semTudo.length) $("#hist-dica").textContent += ` · * ${semTudo.map((a) => a.ano).join(", ")}: dados incompletos`;
     const caro = fechados.slice().sort((a, b) => b.custo_mensal_medio_corrigido - a.custo_mensal_medio_corrigido)[0];
-    const pri = fechados[0], ult = fechados[fechados.length - 1];
+    // de 2009 a 2012 não há verba de gabinete: desde 2009 só dá para comparar o resto; com a verba, só entre anos completos
+    const cheios = fechados.filter((a) => !semGabinete(a.ano).length), pri = cheios[0], ult = cheios[cheios.length - 1], pri0 = fechados[0];
+    const semVerba = (a) => a.custo_mensal_medio_corrigido * (1 - (a.por_componente?.verba_gabinete || 0) / (a.total || 1));
+    const varia = (x, y) => `${y >= x ? "+" : "−"}${nf(Math.abs(y / x - 1) * 100, 1)}%`;
     kpis($("#h-kpis"), [
       ["Total desde " + (anos[0]?.ano || "—"), compacto(soma(anos.map((a) => a.total * fa(a)))), c ? "em valores de hoje" : "em valores da época", css("--c-salario")],
       ["Ano mais caro por deputado", caro ? String(caro.ano) : "—", caro ? brl(caro.custo_mensal_medio_corrigido) + " por mês (valores de hoje)" : "", css("--danger")],
-      [pri && ult ? `De ${pri.ano} a ${ult.ano}` : "Variação", pri && ult ? `${ult.custo_mensal_medio_corrigido >= pri.custo_mensal_medio_corrigido ? "+" : ""}${nf((ult.custo_mensal_medio_corrigido / pri.custo_mensal_medio_corrigido - 1) * 100, 1)}%` : "—",
-        "custo por deputado, descontada a inflação", css("--c-gabinete")],
+      ...(pri0 && ult && pri0.ano < ult.ano && semGabinete(pri0.ano).length ? [[`De ${pri0.ano} a ${ult.ano}, sem a verba de gabinete`, varia(semVerba(pri0), semVerba(ult)),
+        `salário, cota e ajudas: de ${brl(semVerba(pri0))} para ${brl(semVerba(ult))} por deputado, por mês, descontada a inflação`, css("--c-cota")]] : []),
+      [pri && ult ? `De ${pri.ano} a ${ult.ano}, com a verba de gabinete` : "Variação", pri && ult ? varia(pri.custo_mensal_medio_corrigido, ult.custo_mensal_medio_corrigido) : "—",
+        pri && ult ? `custo inteiro: de ${brl(pri.custo_mensal_medio_corrigido)} para ${brl(ult.custo_mensal_medio_corrigido)} por deputado, por mês, descontada a inflação. Antes de ${pri.ano}, a Câmara não publica a verba do ano inteiro` : "", css("--c-gabinete")],
     ]);
     const rot = anos.map((a) => a.ano + (aberto(a) ? "*" : ""));
     grafico("g-hist", { type: "bar", data: { labels: rot, datasets: COMP.map(([k, r, cor]) => ({ label: r, backgroundColor: css(cor), data: anos.map((a) => (a.por_componente?.[k] || 0) * fa(a)) })) },
